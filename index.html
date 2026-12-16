@@ -76,6 +76,28 @@ nav a{text-decoration:none}
 .stage-fade{height:70%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.55) 35%,rgba(0,0,0,.85) 75%,#000)}
 @media(max-width:900px){.stage-copy{grid-template-columns:1fr;gap:18px;padding:0 20px 0;margin-top:-34cqw}.live{font-size:11px;padding:4px 7px}}
 
+
+/* the dedications widget, previewed on the wall in the photo (1600 x 240 wall pixels) */
+.ded{position:absolute;inset:0;background:#0d0c12;overflow:hidden;display:none}
+.ded.on{display:block}
+.ded::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.5) 38%,transparent 40%);background-size:5px 5px;mix-blend-mode:multiply}
+.ded-bulb{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffc247;animation:chase 1.2s steps(1) infinite}
+@keyframes chase{0%,33%{opacity:1;box-shadow:0 0 10px #ffc247}34%,100%{opacity:.18;box-shadow:none}}
+.ded-tag{position:absolute;left:0;right:0;top:26px;text-align:center;font:700 22px/1 'Barlow Condensed',sans-serif;letter-spacing:.3em;color:#10c7e7;text-transform:uppercase}
+.ded-text{position:absolute;left:44px;right:44px;top:50px;bottom:56px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1;color:var(--led);text-shadow:0 0 12px currentColor}
+.ded-text span{animation:tube .9s steps(1) both}
+@keyframes tube{0%{opacity:.08}30%{opacity:1}42%{opacity:.25}58%{opacity:1}}
+.ded-tick{position:absolute;left:24px;right:24px;bottom:22px;height:30px;overflow:hidden;white-space:nowrap;font:600 24px/30px 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#a8a4a8;text-transform:uppercase}
+.ded-tick div{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+.ded-tick b{color:#ffc247;font-weight:600;padding:0 18px}
+@keyframes tick{to{transform:translateX(-100%)}}
+.tryrow{position:relative;z-index:2;padding:22px 40px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tryrow input{flex:1 1 260px;min-height:52px;padding:0 16px;background:rgba(12,11,12,.85);color:var(--ink);border:2px solid var(--led);border-radius:0;font:600 22px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tryrow input::placeholder{color:#8a858a}
+.tryrow .chips{margin:0}
+.linkbtn{background:none;border:0;padding:0;color:var(--sky);cursor:pointer;font:600 16px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline}
+@media(max-width:900px){.tryrow{padding:18px 20px 0}}
+
 /* the pass card and the supporter card */
 .cards{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
 .pcard{width:min(340px,92%);height:auto;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6);transform:rotate(-3deg)}
@@ -174,12 +196,12 @@ nav a{text-decoration:none}
 .also em{font-style:normal;color:var(--sky);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:16px}
 footer{border-top:1px solid var(--line);padding:44px 0 60px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px;line-height:1.6;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.live i,.wall.flick .wall-line{animation:none}.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.ded-bulb,.ded-text span,.ded-tick div{animation:none}.live i,.wall.flick .wall-line{animation:none}.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<section class="hero">
+<section class="hero" id="top">
 <div class="stage">
 <div class="stage-pic" id="stagePic">
 <div class="stage-inner" id="stageInner">
@@ -187,6 +209,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="stage-wall">
 <div class="wall-line" id="heroLine" style="position:absolute;inset:0">Thank you, Santa Cruz</div>
 <iframe id="liveWall" title="The Pleasure Downtown LED wall, live" data-src="https://wall.buildernight.co/wall?sim=1" scrolling="no" tabindex="-1" style="position:relative;opacity:0;transition:opacity .6s"></iframe>
+<div class="ded" id="ded" aria-hidden="true">
+<div class="ded-tag">Dedicated by supporter no. 047</div>
+<div class="ded-text" id="dedText"></div>
+<div class="ded-tick"><div>Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave <b>&#9670;</b> Maya + Jo &middot; 10 years <b>&#9670;</b> Go Banana Slugs <b>&#9670;</b> For Grandpa Lou <b>&#9670;</b> Congrats, Class of 2027 <b>&#9670;</b> Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave</div></div>
+</div>
 </div>
 </div>
 <div class="stage-fade"></div>
@@ -204,6 +231,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <a href="#story" class="btn ghost">About the wall</a>
 </div>
 </div>
+</div>
+<div class="tryrow">
+<input id="dedIn" type="text" maxlength="32" placeholder="Try it: type a dedication" aria-label="Try a dedication on the wall">
+<div class="chips" role="group" aria-label="Dedication color">
+<button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
+<button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
+<button type="button" style="--c:#3dd6c4" data-c="#3dd6c4" aria-pressed="false" aria-label="Teal"></button>
+<button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
+</div>
+<button type="button" class="linkbtn" id="backLive" hidden>Back to the live wall</button>
 </div>
 </div>
 </section>
@@ -305,21 +342,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="stack" style="max-width:700px">
 <div class="eyebrow">In every box</div>
 <h2>Your words, 21 feet wide</h2>
-<p class="lede">Every box comes with a supporter card. Scan it and you get the wall's remote on your phone: type a dedication, pick a color, send. It joins the other supporters' on the wall all through the holidays.</p>
+<p class="lede">Every box comes with a supporter card. Scan it and you get the wall's remote on your phone: type a dedication, pick a color, send.</p>
 </div>
 <div class="remote">
-<div>
-<div class="wall" id="tryWall" aria-hidden="true"><div class="wall-tag">Dedications</div><div class="wall-line" id="shopLine" aria-live="polite">Happy 40th, Dave</div></div>
-<div class="try">
-<input id="dedIn" type="text" maxlength="36" placeholder="Type yours to try it" aria-label="Try a dedication">
-</div>
-<div class="chips" role="group" aria-label="Dedication color">
-<span>Color</span>
-<button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
-<button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
-<button type="button" style="--c:#3dd6c4" data-c="#3dd6c4" aria-pressed="false" aria-label="Teal"></button>
-<button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
-</div>
+<div class="stack">
+<p>Your dedication gets the whole wall: your words across all 21 feet, lit up letter by letter, with the lights chasing around the edge. Then it takes its turn with the other supporters' through the holidays.</p>
+<div class="cta"><a href="#top" class="btn" id="tryTop">Try yours on the wall</a><a href="#box" class="btn ghost">Get the box</a></div>
 </div>
 <div class="stack">
 <svg class="scard" viewBox="0 0 350 200" role="img" aria-label="Supporter card, styled like the LED wall">
@@ -333,10 +361,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <text x="16" y="182" font-family="Barlow,Arial,sans-serif" font-size="11.5" fill="#a8a4a8">Scan to put your dedication on the wall.</text>
 <g transform="translate(262,106)"><rect width="76" height="76" fill="#fff"/><path d="M6 6h20v20H6zM50 6h20v20H50zM6 50h20v20H6zM11 11v10h10V11zM55 11v10h10V11zM11 55v10h10V55zM32 6h6v6h-6zM38 14h6v8h-6zM32 26h8v6h-8zM6 32h8v6H6zM18 34h10v6H18zM44 32h8v8h-8zM58 32h12v6H58zM32 44h8v8h-8zM46 46h8v6h-8zM60 44h10v10H60zM34 58h10v12H34zM50 58h6v12h-6zM62 60h8v10h-8z" fill="#000" fill-rule="evenodd"/></g>
 </svg>
-<a href="#box" class="btn">Get the box</a>
 </div>
 </div>
-<p class="small" style="margin-top:12px">This is a preview. The real one is sent from your supporter card, and we read every dedication before it goes up.</p>
+<p class="small" style="margin-top:12px">The try-it at the top of this page is a preview. The real one is sent from your supporter card, and we read every dedication before it goes up.</p>
 </div>
 </section>
 
@@ -428,25 +455,43 @@ var i = 0, typed = "";
 function fit(el, t) { el.textContent = t; el.style.fontSize = Math.min(6.2, 175 / Math.max(1, t.length)).toFixed(2) + "cqw"; }
 function show(el, t) { el.style.opacity = 0; setTimeout(function () { fit(el, t); el.style.opacity = 1; }, 350); }
 function fitHero(t) { var el = $("heroLine"); el.textContent = t; el.style.fontSize = Math.min(104, 2800 / Math.max(1, t.length)).toFixed(0) + "px"; }
-fitHero(EX[0]); fit($("shopLine"), EX[1]);
-$("shopLine").style.transition = "opacity .35s";
-setInterval(function () {
-  i = (i + 1) % EX.length;
-  var hl = $("heroLine"); hl.style.opacity = 0; setTimeout(function () { fitHero(EX[i]); hl.style.opacity = 1; }, 350);
-  if (!typed) show($("shopLine"), EX[(i + 1) % EX.length]);
-}, 3600);
+fitHero(EX[0]);
+setInterval(function () { i = (i + 1) % EX.length; var hl = $("heroLine"); hl.style.opacity = 0; setTimeout(function () { fitHero(EX[i]); hl.style.opacity = 1; }, 350); }, 3600);
+
+/* Try a dedication: it plays on the wall in the photo */
+var dedColor = "#ff3fc4";
+(function bulbs() {
+  var d = $("ded"), n = 0;
+  function add(x, y) { var b = document.createElement("i"); b.className = "ded-bulb"; b.style.left = x + "px"; b.style.top = y + "px"; b.style.animationDelay = (-(n++ % 3) * 0.4) + "s"; d.appendChild(b); }
+  for (var x = 8; x <= 1582; x += 39.35) { add(x, 7); }
+  for (var y = 45; y <= 195; y += 37.5) { add(1582, y); }
+  for (var x2 = 1582; x2 >= 8; x2 -= 39.35) { add(x2, 223); }
+  for (var y2 = 195; y2 >= 45; y2 -= 37.5) { add(8, y2); }
+})();
+function playDed(t) {
+  var el = $("dedText"); el.textContent = ""; el.style.color = dedColor;
+  var cx = playDed.cx || (playDed.cx = document.createElement("canvas").getContext("2d"));
+  cx.font = "700 100px 'Barlow Condensed','Arial Narrow',sans-serif";
+  var w100 = cx.measureText(t.toUpperCase()).width + t.length * 5;
+  el.style.fontSize = Math.min(132, 1470 / Math.max(1, w100) * 100).toFixed(0) + "px";
+  t.split("").forEach(function (ch, k) { var sp = document.createElement("span"); sp.textContent = ch === " " ? "\u00a0" : ch; sp.style.animationDelay = (k * 0.045).toFixed(2) + "s"; el.appendChild(sp); });
+}
+function dedMode(on) {
+  $("ded").classList.toggle("on", on); $("backLive").hidden = !on;
+  $("liveTxt").textContent = on ? "Preview: your dedication" : "The wall, live right now";
+}
+var dedTimer;
 $("dedIn").addEventListener("input", function (e) {
   typed = e.target.value.trim();
-  fit($("shopLine"), typed || EX[(i + 1) % EX.length]);
-  $("shopLine").style.opacity = 1;
+  if (!typed) { dedMode(false); return; }
+  dedMode(true); clearTimeout(dedTimer); dedTimer = setTimeout(function () { playDed(typed); }, 180);
 });
-
-/* Dedication color + neon warm-up */
+$("backLive").addEventListener("click", function () { $("dedIn").value = ""; typed = ""; dedMode(false); });
+$("tryTop").addEventListener("click", function () { setTimeout(function () { $("dedIn").focus(); }, 500); });
 document.querySelectorAll(".chips button").forEach(function (b) {
   b.addEventListener("click", function () {
     document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    var l = $("shopLine"); l.style.color = b.dataset.c; l.style.textShadow = "0 0 .6cqw " + b.dataset.c;
-    var w = $("tryWall"); w.classList.remove("flick"); void w.offsetWidth; w.classList.add("flick");
+    dedColor = b.dataset.c; playDed(typed || "Your words here"); dedMode(true);
   });
 });
 
