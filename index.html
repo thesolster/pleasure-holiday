@@ -70,12 +70,27 @@ nav a{text-decoration:none}
 .live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 .stage{container-type:inline-size}
-.stage-copy{position:relative;z-index:2;margin-top:-33.5cqw;padding:0 40px 8px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;text-shadow:0 2px 18px rgba(0,0,0,.9)}
-.stage-copy h1{text-shadow:0 0 24px rgba(255,77,109,.55),0 2px 24px rgba(0,0,0,.95)}
-.stage-copy .btn{text-shadow:none}
-.stage-fade{height:70%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.55) 35%,rgba(0,0,0,.85) 75%,#000)}
-@media(max-width:900px){.stage-copy{grid-template-columns:1fr;gap:18px;padding:0 20px 0;margin-top:-34cqw}.live{font-size:11px;padding:4px 7px}}
-
+.stage-copy{position:relative;z-index:2;margin-top:-34cqw;padding:0 40px 8px;display:flex;flex-direction:column;gap:14px;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.pitch-eye{color:var(--coral)}
+.pitch-h{font-weight:700;font-size:clamp(40px,6.4vw,76px);color:var(--ink);text-shadow:0 2px 20px rgba(0,0,0,.95)}
+.pitch-sub{font-size:clamp(20px,2.4vw,26px);font-weight:500}
+.gets{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:g}
+.gets li{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(12,11,12,.82);border:1px solid #3a363a;text-shadow:none}
+.gets img,.miniwall{flex:0 0 64px;width:64px;height:64px;object-fit:cover;display:block}
+.gets img.fit{object-fit:contain;background:#fff}
+.miniwall{display:flex;align-items:center;justify-content:center;text-align:center;background:#0d0c12;border:2px solid #000;outline:1px solid #3a363a;color:var(--led);font:700 13px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.06em}
+.gets b{display:block;font-family:Barlow,sans-serif;font-weight:600;font-size:18px;line-height:1.2}
+.gets span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}
+.tryrow{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;text-shadow:none}
+.trylabel{flex:1 0 100%;font-size:18px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.tryrow input{flex:1 1 260px;min-height:52px;padding:0 16px;background:rgba(12,11,12,.9);color:var(--ink);border:2px solid var(--led);border-radius:0;font:500 20px Barlow,sans-serif}
+.tryrow input::placeholder{color:#8a858a}
+.tryrow .chips{margin:0}
+.stage-copy .cta{align-items:center;gap:16px;margin-top:4px;text-shadow:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--sky);cursor:pointer;font:500 16px Barlow,sans-serif;text-decoration:underline}
+.stage-fade{height:72%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.88) 70%,#000)}
+@media(max-width:900px){.stage-copy{padding:0 20px;margin-top:-34cqw}.gets{grid-template-columns:repeat(2,1fr)}.live{font-size:11px;padding:4px 7px}}
+@media(max-width:520px){.gets li{flex-direction:column;align-items:flex-start;gap:8px}.live{display:none}}
 
 /* the dedications widget, previewed on the wall in the photo (1600 x 240 wall pixels) */
 .ded{position:absolute;inset:0;background:#0d0c12;overflow:hidden;display:none}
@@ -91,12 +106,6 @@ nav a{text-decoration:none}
 .ded-tick div{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
 .ded-tick b{color:#ffc247;font-weight:600;padding:0 18px}
 @keyframes tick{to{transform:translateX(-100%)}}
-.tryrow{position:relative;z-index:2;padding:22px 40px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tryrow input{flex:1 1 260px;min-height:52px;padding:0 16px;background:rgba(12,11,12,.85);color:var(--ink);border:2px solid var(--led);border-radius:0;font:600 22px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.tryrow input::placeholder{color:#8a858a}
-.tryrow .chips{margin:0}
-.linkbtn{background:none;border:0;padding:0;color:var(--sky);cursor:pointer;font:600 16px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline}
-@media(max-width:900px){.tryrow{padding:18px 20px 0}}
 
 /* the pass card and the supporter card */
 .cards{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -220,20 +229,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="live"><i></i><span id="liveTxt">The wall, live right now</span></div>
 </div>
 <div class="stage-copy">
-<div class="stack">
-<div class="eyebrow">This winter · 1415 Pacific Ave</div>
-<h1>Support your<br>local pizza</h1>
-</div>
-<div class="stack">
-<p class="lede">Give pizza this year. One box: Pleasure Downtown gear, whole pies whenever you want them, and your words on our 21-foot wall.</p>
-<div class="cta">
-<a href="#box" class="btn">Get the box · $100</a>
-<a href="#story" class="btn ghost">About the wall</a>
-</div>
-</div>
-</div>
+<div class="eyebrow pitch-eye">Support your local pizza</div>
+<h1 class="pitch-h">The Pleasure Box</h1>
+<p class="pitch-sub">For $100, you get:</p>
+<ol class="gets">
+<li><img src="/img/hat-black.webp" width="720" height="720" alt=""><div><b>A hat</b><span>Black or powder blue</span></div></li>
+<li><img src="/img/tee-black-back.webp" width="720" height="720" alt=""><div><b>A tee</b><span>Black or ice blue</span></div></li>
+<li><img src="/img/pass-card.webp" width="840" height="480" alt="" class="fit"><div><b>Two whole pies</b><span>Any 18&Prime;, whenever you want</span></div></li>
+<li><div class="miniwall" aria-hidden="true">YOUR WORDS</div><div><b>Your words on this wall</b><span>All 21 feet of it</span></div></li>
+</ol>
 <div class="tryrow">
-<input id="dedIn" type="text" maxlength="32" placeholder="Try it: type a dedication" aria-label="Try a dedication on the wall">
+<label for="dedIn" class="trylabel">Try it. Type something and watch the wall:</label>
+<input id="dedIn" type="text" maxlength="32" placeholder="Happy birthday, Dave">
 <div class="chips" role="group" aria-label="Dedication color">
 <button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
 <button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
@@ -241,6 +248,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
 </div>
 <button type="button" class="linkbtn" id="backLive" hidden>Back to the live wall</button>
+</div>
+<div class="cta"><a href="#box" class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.</span></div>
 </div>
 </div>
 </section>
