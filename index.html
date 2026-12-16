@@ -4,226 +4,284 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support Your Local Pizza · Pleasure Downtown</title>
-<meta name="description" content="The Large Pleasure Box ($100) and Small Pleasure Box ($50): hats, tees and Pie Passes from Pleasure Downtown, 1415 Pacific Ave, Santa Cruz. Plus gift cards and office lunch.">
+<meta name="description" content="The Pleasure Box: hats, tees and Pie Passes from Pleasure Downtown, 1415 Pacific Ave, Santa Cruz. Small $50, Large $100. The Large puts your words on our 21-foot wall.">
 <meta property="og:title" content="Support Your Local Pizza · Pleasure Downtown">
 <meta property="og:image" content="https://pleasure-holiday-sols-projects-d57bfb97.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Give pizza this year. The Large Pleasure Box: a hat, a tee and two 18&Prime; pies, $100. The Small: $50.">
+<meta property="og:description" content="Give pizza this year. The Pleasure Box: Small $50, Large $100. The Large puts your words on our 21-foot wall.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#000000}
-a{color:#10c7e7}a:hover{color:#f5f5f5}
-.photo{display:block;width:100%;height:auto;object-fit:cover}
-.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center}
-@media(max-width:820px){.hero{grid-template-columns:1fr}}
-a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#ff4d6d;color:#000;text-decoration:none;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
-.btn:hover{color:#000;background:#ff7089}
-.eyebrow{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;color:#10c7e7;text-transform:uppercase}
-.h2{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:44px;line-height:.95;text-transform:uppercase}
-.small{font-size:14px;line-height:1.45;color:#a8a4a8}
-.inbox{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.inbox li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #2a272a}
-.inbox li b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;line-height:1.1;color:#ff4d6d;min-width:28px}
-.price{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.step{border-top:2px solid #ff4d6d;padding-top:20px;display:flex;flex-direction:column;gap:8px}
-.step .n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase}
-.step p{margin:0}
-</style>
+:root{--coral:#ff4d6d;--sky:#10c7e7;--led:#ff3fc4;--ink:#f5f5f5;--mute:#a8a4a8;--line:#2a272a;--panel:#141214}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--ink);font-family:Barlow,'Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.5}
+a{color:var(--sky)}a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{border-top:1px solid var(--line);padding:88px 0}
+.cond{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+.eyebrow{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--sky);text-transform:uppercase}
+h1,h2{margin:0;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;line-height:.95}
+h1{font-weight:800;font-size:clamp(48px,8vw,92px);color:var(--coral);text-shadow:0 0 24px rgba(255,77,109,.5),0 0 72px rgba(255,77,109,.25)}
+h2{font-weight:700;font-size:clamp(36px,5vw,52px)}
+p{margin:0}
+.lede{font-size:20px;max-width:640px}
+.small{font-size:15px;line-height:1.45;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--coral);color:#000;border:0;border-radius:0;text-decoration:none;cursor:pointer;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase}
+.btn:hover{background:#ff7089;color:#000}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #666266}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr;gap:36px}section{padding:64px 0}}
 
+/* header */
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-top:28px;padding-bottom:20px}
+header img{width:200px;height:auto;display:block}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+nav a{text-decoration:none}
+
+/* the LED wall, drawn at its real shape (2560 × 384) */
+.wall{position:relative;aspect-ratio:20/3;background:#17161c;border:6px solid #0b0b0d;outline:1px solid #2f2c33;overflow:hidden;container-type:inline-size}
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 38%,transparent 40%);background-size:4px 4px;mix-blend-mode:multiply}
+.wall-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 3%;white-space:nowrap;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--led);font-size:6.4cqw;text-shadow:0 0 .6cqw rgba(255,63,196,.7);transition:opacity .5s}
+.wall-tag{position:absolute;left:1.6%;top:8%;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:max(9px,1.25cqw);letter-spacing:.16em;color:var(--sky);text-transform:uppercase;opacity:.9}
+.hero{padding:28px 0 80px;border-top:0}
+.hero .wall{margin-bottom:10px}
+.wall-cap{display:flex;justify-content:space-between;gap:16px;margin-bottom:52px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:28px}.wall-cap{margin-bottom:36px}}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* pick your size */
+.picker{background:var(--panel);border:1px solid var(--line);margin-top:36px}
+.sizes{display:grid;grid-template-columns:1fr 1fr}
+.sizes button{appearance:none;border:0;border-bottom:3px solid var(--line);background:#0c0b0c;color:var(--mute);padding:20px 12px 16px;cursor:pointer;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(24px,4vw,34px);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.sizes button span{display:block;margin-top:6px;font-weight:600;font-size:17px;letter-spacing:.1em}
+.sizes button[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-bottom-color:var(--coral)}
+.sizes button[aria-pressed="true"] span{color:var(--coral)}
+.box{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:36px;align-items:center}
+@media(max-width:820px){.box{grid-template-columns:1fr;padding:24px;gap:28px}}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.item{background:#0c0b0c;border:1px solid var(--line);padding:22px 10px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:opacity .25s}
+.item svg{width:100%;max-width:150px;height:auto}
+.item b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;letter-spacing:.05em;text-transform:uppercase;line-height:1.05}
+.item i{font-style:normal;font-size:14px;color:var(--mute);line-height:1.25}
+.item.off{opacity:.22}
+@media(max-width:520px){.btn{font-size:19px;padding:0 18px}.wall-tag{display:none}}
+.buy{display:flex;flex-direction:column;gap:16px}
+.name{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(34px,5vw,46px);line-height:.95;text-transform:uppercase}
+.price{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:76px;line-height:.9;color:var(--coral);font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:9px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+
+/* the pass on a phone */
+.phone{width:min(300px,100%);margin:0 auto;border:3px solid #3a363a;border-radius:38px;padding:14px;background:#0b0b0b}
+.phone-in{border-radius:26px;overflow:hidden;background:#000;padding:22px 14px 18px}
+.ppass{border:3px solid var(--coral);padding:20px 14px 16px;text-align:center;background:#0b0b0b}
+.ppass .b{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.22em;color:#5BC4E3}
+.ppass .t{font:700 58px/.9 'Barlow Condensed',sans-serif;color:var(--coral);margin:10px 0 6px}
+.ppass .o{font:600 15px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.04em;white-space:nowrap}
+.ppass .c{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:8px;font:700 30px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.ppass .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.ppass .sw{position:relative;height:3px;margin-top:10px;background:#1c1c1c;overflow:hidden}
+.ppass .sw i{position:absolute;top:0;width:22%;height:100%;background:#5BC4E3;animation:sweep 4s linear infinite}
+@keyframes sweep{from{left:-22%}to{left:100%}}
+.ppass .m{display:flex;justify-content:space-between;margin-top:10px;font:600 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#aaa}
+.ppass .s{position:relative;height:46px;margin-top:16px;background:#1a1a1a;border:2px solid var(--coral);display:flex;align-items:center;justify-content:center;padding-left:50px;padding-right:4px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.03em;white-space:nowrap}
+.ppass .s::before{content:"››";position:absolute;left:0;top:0;width:46px;height:42px;background:var(--coral);color:#000;display:flex;align-items:center;justify-content:center;font-size:22px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:44px;line-height:.9;color:var(--coral);grid-row:span 2}
+.steps b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1}
+
+/* dedication on the real wall */
+.shop{position:relative;margin-top:32px;border:1px solid var(--line);container-type:inline-size;overflow:hidden}
+.shop img{display:block;width:100%;height:auto}
+.shop-line{position:absolute;left:4%;right:3%;top:21%;transform:translateY(-50%) rotate(.55deg);text-align:center;white-space:nowrap;overflow:hidden;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--led);font-size:6.2cqw;line-height:1;text-shadow:0 0 .5cqw rgba(255,63,196,.65)}
+.try{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.try input{flex:1 1 280px;min-height:52px;padding:0 16px;background:#0c0b0c;color:var(--ink);border:2px solid #666266;border-radius:0;font:600 22px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.try input::placeholder{color:#6f6a6f}
+
+/* note */
+.note{max-width:680px}
+.note p{font-size:21px;line-height:1.55;margin-bottom:18px}
+.sig{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;color:var(--coral);line-height:1}
+
+/* also */
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:820px){.also{grid-template-columns:1fr}}
+.also a{display:flex;flex-direction:column;gap:8px;padding:22px 0 0;border-top:2px solid var(--coral);text-decoration:none;color:var(--ink)}
+.also b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1}
+.also span{font-size:16px;color:var(--mute)}
+.also em{font-style:normal;color:var(--sky);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:16px}
+footer{border-top:1px solid var(--line);padding:44px 0 60px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px;line-height:1.6;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<div style="background: #000000; color: #f5f5f5; font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5; min-height: 100%">
 
-<header style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<img src="/logo.svg" alt="Pleasure Downtown" style="width: 240px; height: auto; display: block">
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">
-<a href="#boxes" style="text-decoration: none">The boxes</a>
-<a href="#how" style="text-decoration: none">How it works</a>
-<a href="#gift-cards" style="text-decoration: none">Gift cards</a>
-<a href="#offices" style="text-decoration: none">Office lunch</a>
-<a href="#free" style="text-decoration: none">Free ways to help</a>
+<header class="wrap">
+<img src="/logo.svg" alt="Pleasure Downtown">
+<nav>
+<a href="#box">The box</a>
+<a href="#pass">Pie Pass</a>
+<a href="#wall">The wall</a>
+<a href="#also">More ways to help</a>
 </nav>
 </header>
 
-<section class="hero" style="max-width: 1120px; margin: 0 auto; padding: 64px 24px 80px">
-<div style="display: flex; flex-direction: column; gap: 24px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">THIS WINTER · 1415 PACIFIC AVE</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 112px); line-height: 0.95; text-transform: uppercase; color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,0.55), 0 0 72px rgba(255,77,109,0.3)">Support your<br>local pizza</h1>
-<p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 1.5">Winter downtown is slow, and the people who love this place are why we're still here. This year, give pizza: a hat, a tee and two big pies in one box. Every box keeps the ovens hot.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
-<a href="#boxes" class="btn">See the boxes</a>
-<a href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 2px solid #666266; color: #f5f5f5; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Order pizza</a>
+<section class="hero">
+<div class="wrap">
+<div class="wall" aria-hidden="true">
+<div class="wall-tag">Dedications</div>
+<div class="wall-line" id="heroLine">Thank you, Santa Cruz</div>
+</div>
+<div class="wall-cap small"><span>The 21-foot wall above our counter, 1415 Pacific Ave.</span><span>Example dedications</span></div>
+<div class="hero-grid">
+<div class="stack">
+<div class="eyebrow">This winter · Downtown Santa Cruz</div>
+<h1>Support your<br>local pizza</h1>
+</div>
+<div class="stack">
+<p class="lede">Give pizza this year. One box: Pleasure Downtown gear, whole pies whenever you want them, and your words on our wall.</p>
+<div class="cta">
+<a href="#box" class="btn">Pick your size</a>
+<a href="https://order.pleasure.pizza" class="btn ghost">Order pizza</a>
 </div>
 </div>
-<img class="photo" src="/img/hero.webp" width="960" height="1200" alt="Woman in a powder blue Pleasure Downtown cap and black tee with the big Pleasure Downtown logo on the back, smiling over her shoulder inside the shop" style="aspect-ratio: 4/5; border: 1px solid #2a272a">
-</section>
-
-<section id="boxes" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 660px">
-<div class="eyebrow">The holiday gift</div>
-<h2 class="h2">Two boxes. Both full of pizza.</h2>
-<p style="margin: 0">Each box has Pleasure Downtown gear and Pie Passes, good for a whole 18&Prime; pie, any kind, whenever you want it. Buy online and pick up at the shop, or grab one at the counter.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
-
-<div style="border: 2px solid #ff4d6d; background: #141214; display: flex; flex-direction: column">
-<img class="photo" src="/img/tee-blue-back.webp" width="800" height="1000" loading="lazy" alt="Man in a black Pleasure Downtown cap and ice blue tee showing the big logo on the back" style="aspect-ratio: 4/3; object-position: center 30%">
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div class="eyebrow" style="color: #ff4d6d">The big one</div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div class="h2" style="font-size: 40px">Large<br>Pleasure Box</div>
-<div class="price">$100</div>
-</div>
-<ul class="inbox">
-<li><b>1</b><span><strong>Pleasure hat.</strong> Black or powder blue.</span></li>
-<li><b>1</b><span><strong>Pleasure Downtown tee.</strong> Black or ice blue, logo front and back.</span></li>
-<li><b>2</b><span><strong>Pie Passes.</strong> Each one is a whole 18&Prime; pie, any kind. No expiration.</span></li>
-<li><b>1</b><span><strong>Numbered supporter card,</strong> with a dedication on our 21-foot wall. Say anything nice.</span></li>
-</ul>
-<div class="small">Packed in a pizza box. About $130 of pizza and gear.</div>
-<a data-link="largeBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
-<div class="small" style="text-align: center">or at the counter · 1415 Pacific Ave</div>
-</div>
-</div>
-
-<div style="border: 1px solid #2a272a; background: #141214; display: flex; flex-direction: column">
-<img class="photo" src="/img/hat-blue.webp" width="800" height="1000" loading="lazy" alt="Woman in a powder blue Pleasure Downtown cap and ice blue tee" style="aspect-ratio: 4/3; object-position: center 25%">
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div class="eyebrow">The stocking stuffer</div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
-<div class="h2" style="font-size: 40px">Small<br>Pleasure Box</div>
-<div class="price">$50</div>
-</div>
-<ul class="inbox">
-<li><b>1</b><span><strong>Hat or tee.</strong> Your pick.</span></li>
-<li><b>1</b><span><strong>Pie Pass.</strong> A whole 18&Prime; pie, any kind. No expiration.</span></li>
-</ul>
-<div class="small">About $65 of pizza and gear.</div>
-<a data-link="smallBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
-<div class="small" style="text-align: center">or at the counter · 1415 Pacific Ave</div>
-</div>
-</div>
-
-</div>
-<p class="small" style="margin: 0; max-width: 660px">You pick sizes and colors when you pick up, from what's on the shelf. It's a limited run: when the hats and tees are gone, the boxes are gone.</p>
 </div>
 </section>
 
-<section id="how" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 660px">
-<div class="eyebrow">How it works</div>
-<h2 class="h2">Buy it. Give it. Eat it.</h2>
+<section id="box">
+<div class="wrap">
+<div class="stack" style="max-width:660px">
+<div class="eyebrow">The Pleasure Box</div>
+<h2>Pick your size</h2>
+<p class="lede">Same idea as the pizza. Small or large, both come with pie.</p>
 </div>
-<div class="steps">
-<div class="step"><div class="n">1 · Buy a box</div><p>Online for pickup, or at the counter. Come by, pick your sizes and colors, and we hand you the box.</p></div>
-<div class="step"><div class="n">2 · Give it away</div><p>Or keep it. Inside are Pie Pass cards, one for each pie. Hand one to a friend if you like; each card works on its own.</p></div>
-<div class="step"><div class="n">3 · Scan the card</div><p>The code on a Pie Pass opens your pass on your phone. Nothing to download and no account.</p></div>
-<div class="step"><div class="n">4 · Show it, get a pie</div><p>Show the pass at the counter and our crew slides it to redeem. One pass, one 18&Prime; pie, any kind. It never expires.</p></div>
+
+<div class="picker">
+<div class="sizes" role="group" aria-label="Box size">
+<button type="button" data-size="small" aria-pressed="false">Small<span>$50</span></button>
+<button type="button" data-size="large" aria-pressed="true">Large<span>$100</span></button>
 </div>
-<div style="background: #141214; border: 1px solid #2a272a; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center">
+<div class="box">
+<div class="items">
+<div class="item" data-item="hat">
+<svg viewBox="0 0 96 72" aria-hidden="true"><path d="M14 46c0-20 14-32 34-32s34 12 34 32z" fill="#9fd4ea"/><path d="M48 14v32" stroke="#7fb9d1" stroke-width="2"/><path d="M10 46h76l6 10c-22-6-62-6-88 0z" fill="#86c3db"/><rect x="36" y="26" width="24" height="14" fill="#111"/><path d="M40 35c4-5 8-5 16-3" stroke="#ff4d6d" stroke-width="2" fill="none"/></svg>
+<b id="hatName">Hat</b><i id="hatSub">Black or powder blue</i>
+</div>
+<div class="item" data-item="tee">
+<svg viewBox="0 0 96 72" aria-hidden="true"><path d="M30 8l-22 12 8 14 10-5v37h44V29l10 5 8-14-22-12c-4 6-32 6-36 0z" fill="#1c1b1d" stroke="#3a363a" stroke-width="1.5"/><path d="M36 36c6-7 12-7 24-4" stroke="#ff4d6d" stroke-width="2.5" fill="none"/><path d="M40 43h16" stroke="#10c7e7" stroke-width="2"/></svg>
+<b>Tee</b><i>Black or ice blue</i>
+</div>
+<div class="item" data-item="pass">
+<svg viewBox="0 0 96 72" aria-hidden="true"><g id="pass2"><rect x="22" y="10" width="62" height="38" fill="#fff" transform="rotate(8 53 29)"/></g><rect x="10" y="22" width="62" height="38" fill="#fff"/><rect x="10" y="22" width="62" height="8" fill="#000"/><rect x="15" y="35" width="26" height="6" fill="#ff4d6d"/><rect x="15" y="45" width="20" height="3" fill="#888"/><rect x="15" y="51" width="16" height="3" fill="#bbb"/><path d="M50 35h4v4h-4zM58 35h8v4h-8zM50 43h8v4h-8zM62 43h4v4h-4zM50 51h4v4h-4zM58 51h8v4h-8z" fill="#000"/></svg>
+<b id="passName">2 Pie Passes</b><i>One 18&Prime; pie each, any kind</i>
+</div>
+<div class="item" data-item="card">
+<svg viewBox="0 0 96 72" aria-hidden="true"><rect x="14" y="14" width="68" height="44" fill="#0b0b0b" stroke="#ff4d6d" stroke-width="2.5"/><path d="M24 30c7-8 14-8 26-4" stroke="#ff4d6d" stroke-width="2.5" fill="none"/><rect x="24" y="40" width="30" height="4" fill="#ff3fc4"/><text x="72" y="50" text-anchor="end" font-family="Arial Narrow,Arial" font-weight="700" font-size="11" fill="#f5f5f5">#047</text></svg>
+<b>Supporter card</b><i>Your words on the wall</i>
+</div>
+</div>
+<div class="buy">
+<div class="name"><span id="sizeWord">Large</span> Pleasure Box</div>
+<div class="price" id="price">$100</div>
+<ul class="list" id="contents"></ul>
+<a id="buyBtn" data-link="largeBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
+<div class="small">Or buy it at the counter. You pick sizes and colors at pickup, from what's on the shelf.</div>
+</div>
+</div>
+</div>
+<p class="small" style="margin-top:16px">Limited run. When the hats and tees are gone, the boxes are gone. Pie Passes never expire.</p>
+</div>
+</section>
+
+<section id="pass">
+<div class="wrap two">
+<div class="phone" aria-hidden="true">
+<div class="phone-in">
+<div class="ppass">
+<div class="b">PLEASURE DOWNTOWN</div>
+<div class="t">PIE PASS</div>
+<div class="o">ONE 18&Prime; PIE · ANY KIND</div>
+<div class="c"><span class="dot"></span><span id="pclock">2:09:31 PM</span></div>
+<div class="sw"><i></i></div>
+<div class="m"><span>NO. 0047</span><span>NO EXPIRATION</span></div>
+<div class="s">STAFF: SLIDE TO REDEEM</div>
+</div>
+</div>
+</div>
+<div class="stack">
+<div class="eyebrow">The Pie Pass</div>
+<h2>A whole pie, in your pocket</h2>
+<p class="lede">Every box has Pie Pass cards, one for each pie. No app and no account.</p>
+<ol class="steps">
+<li><b>Scan the card</b><span>The code opens your pass on your phone.</span></li>
+<li><b>Show it at the counter</b><span>Any 18&Prime; pie on the menu. Our crew slides the pass to redeem it.</span></li>
+<li><b>Or give it away</b><span>Each card works on its own, so a Large box can be two gifts. Passes never expire.</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="wall">
+<div class="wrap">
+<div class="stack" style="max-width:680px">
+<div class="eyebrow">Large box only</div>
+<h2>Your words, 21 feet wide</h2>
+<p class="lede">The Large box comes with a dedication on the LED wall above our counter. A name, a birthday, a thank-you. It runs with the other supporters' all through the holidays.</p>
+</div>
+<div class="shop">
+<img src="/img/wall-blank.webp" width="1600" height="877" loading="lazy" alt="The LED wall above the counter at Pleasure Downtown, with three people standing under it">
+<div class="shop-line" id="shopLine" aria-live="polite">Happy 40th, Dave</div>
+</div>
+<div class="try">
+<input id="dedIn" type="text" maxlength="36" placeholder="Type yours to try it" aria-label="Try a dedication">
+<a href="#box" class="btn" id="dedBtn">Get the Large box</a>
+</div>
+<p class="small" style="margin-top:12px">This is a preview. The real one is sent from the supporter card in your box, and we read every dedication before it goes up.</p>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap">
+<div class="note stack">
+<div class="eyebrow">A note from Sol</div>
+<p>Winter is the slow season downtown. The students go home, the rain comes in, and Pacific Ave gets quiet.</p>
+<p>We spent this year rebuilding the shop: a new name, a new menu, new booths and a very large screen. The people who make your pizza are the same ones who made it before, and I'd like to keep it that way through to spring.</p>
+<p>If this place has ever fed you after a show or a long day, a box is the best way to help. You get more pizza than you paid for. We get through the winter.</p>
+<div><div class="sig">Sol</div><div class="small">Owner, Pleasure Downtown</div></div>
+</div>
+</div>
+</section>
+
+<section id="also">
+<div class="wrap">
+<div class="stack" style="margin-bottom:32px">
+<div class="eyebrow">More ways to help</div>
+<h2>Not a box person?</h2>
+</div>
+<div class="also">
+<a data-link="giftCards" href="https://order.toasttab.com/egiftcards/pleasure-pizza-downtown"><b>E-gift cards</b><span>Emailed in minutes. Any amount from $5 to $500.</span><em>Send one →</em></a>
+<a href="sms:+16507960903"><b>Office lunch</b><span>From $16 a person, or a Party Pack for $125. Text Sol a day ahead.</span><em>Text 650-796-0903 →</em></a>
+<a href="#top" id="gearLink"><b>Hats &amp; tees</b><span>$25 each at the counter. Every one comes with a free slice.</span><em>1415 Pacific Ave</em></a>
+</div>
+<p class="small" style="margin-top:28px">Free ways to help: leave us two sentences on Google or Yelp, or come to Builder Night, Mondays 5–7 PM.</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
 <div>
-<div class="eyebrow" style="color: #ff4d6d">Large box only</div>
-<div class="h2" style="font-size: 32px; margin-top: 8px">Your words on the big wall</div>
-</div>
-<p style="margin: 0">Scan your supporter card and write a short dedication: a name, a birthday, a thank-you. It runs on the 21-foot LED wall above our counter all through the holidays.</p>
-</div>
-</div>
-</section>
-
-<section id="merch" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div class="eyebrow">Just the gear</div>
-<h2 class="h2">Wear it. Get a slice.</h2>
-<p style="margin: 0">Hats and tees are also sold on their own at the counter. Every one comes with a free slice.</p>
-</div>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
-<div><div style="font-weight: 600">Pleasure hat</div><div class="small">Black or powder blue · free slice included</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">$25</span>
-</div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
-<div><div style="font-weight: 600">Pleasure Downtown tee</div><div class="small">Black or ice blue · logo front and back · free slice included</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">$25</span>
-</div>
-</div>
-</div>
-</section>
-
-<section id="gift-cards" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div class="eyebrow">Gift cards</div>
-<h2 class="h2">Last minute? Send one now.</h2>
-<p style="margin: 0; max-width: 520px">Pleasure Downtown e-gift cards arrive by email in minutes. Any amount from $5 to $500, good on anything on the menu.</p>
-</div>
-<div style="background: #141214; border: 1px solid #2a272a; padding: 40px; display: flex; flex-direction: column; gap: 16px">
-<a data-link="giftCards" href="https://order.toasttab.com/egiftcards/pleasure-pizza-downtown" class="btn">Send an e-gift card</a>
-<div class="small" style="text-align: center">or buy one at the counter · <a href="tel:+18316007859">831-600-7859</a></div>
-</div>
-</div>
-</section>
-
-<section id="offices" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">OFFICE LUNCH &amp; PARTIES</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 44px; line-height: 0.95; text-transform: uppercase">Feed the whole office</h2>
-<p style="margin: 0">Holiday party, team lunch, Friday treat. Text Sol a day ahead and we'll have it ready or bring it over. A free cheese pie comes with any order over $100.</p>
-<a href="sms:+16507960903" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 2px solid #10c7e7; color: #10c7e7; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Text Sol · 650-796-0903</a>
-</div>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
-<div><div style="font-weight: 600">Office Lunch</div><div style="font-size: 14px; color: #a8a4a8">2 slices, a side and a drink per person. 8 people minimum.</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; white-space: nowrap; font-variant-numeric: tabular-nums">$16 / person</span>
-</div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
-<div><div style="font-weight: 600">Party Pack</div><div style="font-size: 14px; color: #a8a4a8">Three 18″ pies, 12 wings and a big salad. Feeds 10–12.</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; white-space: nowrap; font-variant-numeric: tabular-nums">$125</span>
-</div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
-<div><div style="font-weight: 600">Half &amp; Half pies</div><div style="font-size: 14px; color: #a8a4a8">Can't decide? Any 14″ or 18″, two ways.</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; white-space: nowrap; font-variant-numeric: tabular-nums">Same price</span>
-</div>
-</div>
-</div>
-</section>
-
-<section id="free" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">FREE WAYS TO HELP</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 44px; line-height: 0.95; text-transform: uppercase">Pizza people, good times</h2>
-</div>
-<img class="photo" src="/img/crew.webp" width="1000" height="900" loading="lazy" alt="Friends in Pleasure Downtown caps and tees sharing a pepperoni pizza" style="aspect-ratio: 16/10; object-position: center 45%; border: 1px solid #2a272a">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<div style="border-top: 2px solid #ff4d6d; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase">Join the text list</div>
-<p style="margin: 0">Daily specials and the good deals, first. Ask at the counter and we'll add you.</p>
-</div>
-<div style="border-top: 2px solid #ff4d6d; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase">Leave a review</div>
-<p style="margin: 0">Two sentences on Google or Yelp helps more people find us than any ad.</p>
-</div>
-<div style="border-top: 2px solid #ff4d6d; padding-top: 20px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; text-transform: uppercase">Come to Builder Night</div>
-<p style="margin: 0">Mondays, 5–7 PM. Builders, makers and the curious, with a slice and a pint.</p>
-</div>
-</div>
-</div>
-</section>
-
-<footer style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; font-size: 14px; line-height: 1.6; color: #a8a4a8">
-<div>
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; color: #ff4d6d; line-height: 1">A SLICE A BRIGHTER DAY</div>
-<div style="margin-top: 12px">1415 Pacific Ave, Downtown Santa Cruz · <a href="tel:+18316007859">831-600-7859</a></div>
+<div class="cond" style="font-weight:700;font-size:28px;color:var(--coral);line-height:1">A SLICE A BRIGHTER DAY</div>
+<div style="margin-top:12px">1415 Pacific Ave, Downtown Santa Cruz · <a href="tel:+18316007859">831-600-7859</a></div>
 </div>
 <div>
 <div>Mon–Thu 11 AM – 9 PM</div>
@@ -233,7 +291,6 @@ a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
 </div>
 </footer>
 
-</div>
 <script>
 /* ONLINE STORE LINKS: paste each Toast link here when it's live, then redeploy.
    Anything left blank keeps the link already in the page. */
@@ -242,10 +299,55 @@ var LINKS = {
   smallBox:  "",   // Small Pleasure Box, $50 (online, pickup)
   giftCards: ""    // e-gift cards (already points to the Toast eGift shop)
 };
-document.querySelectorAll("[data-link]").forEach(function (a) {
-  var url = LINKS[a.getAttribute("data-link")];
-  if (url) a.href = url;
+var FALLBACK = "https://order.pleasure.pizza";
+
+/* Pick your size */
+var SIZES = {
+  small: { word: "Small", price: "$50", link: "smallBox", off: ["card"], hat: ["Hat or tee", "Your pick"], pass: "1 Pie Pass",
+    list: ["<strong>A hat or a tee.</strong> Your pick.", "<strong>1 Pie Pass.</strong> A whole 18″ pie, any kind."] },
+  large: { word: "Large", price: "$100", link: "largeBox", off: [], hat: ["Hat", "Black or powder blue"], pass: "2 Pie Passes",
+    list: ["<strong>A hat and a tee.</strong>", "<strong>2 Pie Passes.</strong> Two whole 18″ pies, any kind.", "<strong>Numbered supporter card</strong> with a dedication on our wall.", "Packed in a pizza box."] }
+};
+function $(id) { return document.getElementById(id); }
+function setSize(k) {
+  var s = SIZES[k];
+  document.querySelectorAll(".sizes button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.size === k)); });
+  $("sizeWord").textContent = s.word; $("price").textContent = s.price;
+  $("contents").innerHTML = s.list.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  $("hatName").textContent = s.hat[0]; $("hatSub").textContent = s.hat[1]; $("passName").textContent = s.pass;
+  $("pass2").style.display = k === "large" ? "" : "none";
+  document.querySelectorAll(".item").forEach(function (el) {
+    var it = el.dataset.item;
+    el.style.display = (k === "small" && (it === "tee" || it === "card")) ? "none" : "";
+  });
+  var a = $("buyBtn"); a.dataset.link = s.link; a.href = LINKS[s.link] || FALLBACK;
+}
+document.querySelectorAll(".sizes button").forEach(function (b) { b.addEventListener("click", function () { setSize(b.dataset.size); }); });
+setSize("large");
+if (LINKS.giftCards) document.querySelector('[data-link="giftCards"]').href = LINKS.giftCards;
+$("gearLink").addEventListener("click", function (e) { e.preventDefault(); });
+
+/* The wall: example dedications, and the try-it box */
+var EX = ["Thank you, Santa Cruz", "Happy 40th, Dave", "Maya + Jo · 10 years", "Go Banana Slugs", "For Grandpa Lou", "Congrats, Class of 2027"];
+var i = 0, typed = "";
+function fit(el, t) { el.textContent = t; el.style.fontSize = Math.min(6.2, 175 / Math.max(1, t.length)).toFixed(2) + "cqw"; }
+function show(el, t) { el.style.opacity = 0; setTimeout(function () { fit(el, t); el.style.opacity = 1; }, 350); }
+fit($("heroLine"), EX[0]); fit($("shopLine"), EX[1]);
+$("shopLine").style.transition = "opacity .35s";
+setInterval(function () {
+  i = (i + 1) % EX.length;
+  show($("heroLine"), EX[i]);
+  if (!typed) show($("shopLine"), EX[(i + 1) % EX.length]);
+}, 3600);
+$("dedIn").addEventListener("input", function (e) {
+  typed = e.target.value.trim();
+  fit($("shopLine"), typed || EX[(i + 1) % EX.length]);
+  $("shopLine").style.opacity = 1;
 });
+
+/* The pass clock ticks, like the real one */
+function tick() { $("pclock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }); }
+tick(); setInterval(tick, 1000);
 </script>
 </body>
 </html>
