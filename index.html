@@ -61,7 +61,7 @@ nav a{text-decoration:none}
 .stage{position:relative;max-width:1500px;margin:0 auto;overflow:hidden;background:#000}
 .stage-pic{position:relative;aspect-ratio:1600/877;overflow:hidden}
 .stage-inner{position:absolute;left:0;top:0;width:1600px;height:877px;transform-origin:0 0}
-.stage-inner img{position:absolute;inset:0;width:1600px;height:877px;opacity:.42}
+.stage-inner img{position:absolute;inset:0;width:1600px;height:877px;opacity:.55}
 .stage-wall{position:absolute;left:0;top:0;width:1600px;height:240px;transform-origin:0 0;transform:matrix3d(1.08886,0.0375244,0,9.69014e-05,-0.0866822,0.976717,0,-7.97348e-05,0,0,1,0,62,52,0,1);background:#0b0b0d;box-shadow:0 0 60px rgba(255,63,196,.35),0 0 160px rgba(16,199,231,.18)}
 .stage-wall iframe{display:block;width:1600px;height:240px;border:0;background:#000}
 .stage-wall .wall-line{font-size:104px;text-shadow:0 0 10px rgba(255,63,196,.7)}
@@ -75,7 +75,10 @@ nav a{text-decoration:none}
 .pitch-h{font-weight:700;font-size:clamp(40px,6.4vw,76px);color:var(--ink);text-shadow:0 2px 20px rgba(0,0,0,.95)}
 .pitch-sub{font-size:clamp(20px,2.4vw,26px);font-weight:500}
 .gets{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:g}
-.gets li{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(12,11,12,.82);border:1px solid #3a363a;text-shadow:none}
+.gets li{display:block}
+.gets a{display:flex;align-items:center;gap:12px;padding:12px 0 4px;border-top:2px solid rgba(255,255,255,.28);color:var(--ink);text-decoration:none;transition:border-color .15s,color .15s}
+.gets a:hover,.gets a:focus-visible{border-top-color:var(--coral);color:var(--coral)}
+.gets a:hover span,.gets a:focus-visible span{color:var(--ink)}
 .gets img,.miniwall{flex:0 0 64px;width:64px;height:64px;object-fit:cover;display:block}
 .gets img.fit{object-fit:contain;background:#fff}
 .miniwall{display:flex;align-items:center;justify-content:center;text-align:center;background:#0d0c12;border:2px solid #000;outline:1px solid #3a363a;color:var(--led);font:700 13px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.06em}
@@ -88,9 +91,9 @@ nav a{text-decoration:none}
 .tryrow .chips{margin:0}
 .stage-copy .cta{align-items:center;gap:16px;margin-top:4px;text-shadow:none}
 .linkbtn{background:none;border:0;padding:0;color:var(--sky);cursor:pointer;font:500 16px Barlow,sans-serif;text-decoration:underline}
-.stage-fade{height:72%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.88) 70%,#000)}
+.stage-fade{height:72%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.5) 30%,rgba(0,0,0,.8) 70%,#000)}
 @media(max-width:900px){.stage-copy{padding:0 20px;margin-top:-34cqw}.gets{grid-template-columns:repeat(2,1fr)}.live{font-size:11px;padding:4px 7px}}
-@media(max-width:520px){.gets li{flex-direction:column;align-items:flex-start;gap:8px}.live{display:none}}
+@media(max-width:520px){.gets a{flex-direction:column;align-items:flex-start;gap:8px}.live{display:none}}
 
 /* the dedications widget, previewed on the wall in the photo (1600 x 240 wall pixels) */
 .ded{position:absolute;inset:0;background:#0d0c12;overflow:hidden;display:none}
@@ -233,10 +236,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <h1 class="pitch-h">The Pleasure Box</h1>
 <p class="pitch-sub">For $100, you get:</p>
 <ol class="gets">
-<li><img src="/img/hat-black.webp" width="720" height="720" alt=""><div><b>A hat</b><span>Black or powder blue</span></div></li>
-<li><img src="/img/tee-black-back.webp" width="720" height="720" alt=""><div><b>A tee</b><span>Black or ice blue</span></div></li>
-<li><img src="/img/pass-card.webp" width="840" height="480" alt="" class="fit"><div><b>Two whole pies</b><span>Any 18&Prime;, whenever you want</span></div></li>
-<li><div class="miniwall" aria-hidden="true">YOUR WORDS</div><div><b>Your words on this wall</b><span>All 21 feet of it</span></div></li>
+<li><a href="#box"><img src="/img/hat-black.webp" width="720" height="720" alt=""><div><b>A hat</b><span>Black or powder blue</span></div></a></li>
+<li><a href="#box"><img src="/img/tee-black-back.webp" width="720" height="720" alt=""><div><b>A tee</b><span>Black or ice blue</span></div></a></li>
+<li><a href="#pass"><img src="/img/pass-card.webp" width="840" height="480" alt="" class="fit"><div><b>Two whole pies</b><span>Any 18&Prime;, whenever you want</span></div></a></li>
+<li><a href="#top" id="wordsTile"><div class="miniwall" aria-hidden="true">YOUR WORDS</div><div><b>Your words on this wall</b><span>All 21 feet of it</span></div></a></li>
 </ol>
 <div class="tryrow">
 <label for="dedIn" class="trylabel">Try it. Type something and watch the wall:</label>
@@ -497,11 +500,15 @@ $("dedIn").addEventListener("input", function (e) {
 });
 $("backLive").addEventListener("click", function () { $("dedIn").value = ""; typed = ""; dedMode(false); });
 $("tryTop").addEventListener("click", function () { setTimeout(function () { $("dedIn").focus(); }, 500); });
+$("wordsTile").addEventListener("click", function (e) { e.preventDefault(); $("dedIn").focus(); if (!typed) { playDed("Your words here"); dedMode(true); } });
 document.querySelectorAll(".chips button").forEach(function (b) {
   b.addEventListener("click", function () {
     document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     dedColor = b.dataset.c; playDed(typed || "Your words here"); dedMode(true);
   });
+  /* hovering a swatch previews that color on the wall */
+  b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || "Your words here"); dedMode(true); } $("dedText").style.color = b.dataset.c; });
+  b.addEventListener("mouseleave", function () { $("dedText").style.color = dedColor; });
 });
 
 /* Hero: scale the shop photo to the page, and play the real wall where the wall is */
