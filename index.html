@@ -55,6 +55,49 @@ nav a{text-decoration:none}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:28px}.wall-cap{margin-bottom:36px}}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 
+
+/* hero: the shop, dimmed, with the real wall playing live where the wall is */
+.hero{padding:0 0 72px;border-top:0}
+.stage{position:relative;max-width:1500px;margin:0 auto;overflow:hidden;background:#000}
+.stage-pic{position:relative;aspect-ratio:1600/877;overflow:hidden}
+.stage-inner{position:absolute;left:0;top:0;width:1600px;height:877px;transform-origin:0 0}
+.stage-inner img{position:absolute;inset:0;width:1600px;height:877px;opacity:.42}
+.stage-wall{position:absolute;left:0;top:0;width:1600px;height:240px;transform-origin:0 0;transform:matrix3d(1.08886,0.0375244,0,9.69014e-05,-0.0866822,0.976717,0,-7.97348e-05,0,0,1,0,62,52,0,1);background:#0b0b0d;box-shadow:0 0 60px rgba(255,63,196,.35),0 0 160px rgba(16,199,231,.18)}
+.stage-wall iframe{display:block;width:1600px;height:240px;border:0;background:#000}
+.stage-wall .wall-line{font-size:104px;text-shadow:0 0 10px rgba(255,63,196,.7)}
+.stage-fade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.72) 55%,#000)}
+.live{position:absolute;left:24px;top:14px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(0,0,0,.7);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.live i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.stage-copy{position:absolute;left:0;right:0;bottom:0;padding:0 40px 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+@media(max-width:900px){.stage-copy{position:static;grid-template-columns:1fr;gap:24px;padding:28px 24px 0}.stage-fade{height:30%}.live{left:10px;top:8px;font-size:11px;padding:4px 7px}}
+
+/* the pass card and the supporter card */
+.cards{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.pcard{width:min(340px,92%);height:auto;display:block;box-shadow:0 10px 40px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.scard{display:block;width:100%;height:auto}
+.remote{background:var(--panel);border:1px solid var(--line);padding:24px;margin-top:32px;display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center}
+@media(max-width:820px){.remote{grid-template-columns:1fr;padding:18px}}
+.remote .wall{border-width:5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.chips button{width:44px;height:44px;border:2px solid #3a363a;background:var(--c);cursor:pointer;padding:0}
+.chips button[aria-pressed="true"]{border-color:#fff;outline:2px solid #000;outline-offset:-5px}
+.chips span{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wall.flick .wall-line{animation:warm .9s steps(1) 1}
+@keyframes warm{0%{opacity:.1}12%{opacity:.9}20%{opacity:.2}34%{opacity:1}46%{opacity:.5}60%{opacity:1}}
+
+/* story */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats div{border-top:2px solid var(--led);padding-top:14px}
+.stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:48px;line-height:.95;color:var(--ink)}
+.stats span{font-size:15px;color:var(--mute)}
+.does{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.does{grid-template-columns:1fr}}
+.does div{background:var(--panel);border:1px solid var(--line);padding:22px}
+.does b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:8px}
+.does span{font-size:16px;color:#d6d2d6}
+
 /* pick your size */
 .picker{background:var(--panel);border:1px solid var(--line);margin-top:36px}
 .sizes{display:grid;grid-template-columns:1fr 1fr}
@@ -68,7 +111,7 @@ nav a{text-decoration:none}
 .item{background:#0c0b0c;border:1px solid var(--line);padding:22px 10px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:opacity .25s}
 .item svg{width:100%;max-width:150px;height:auto}
 .item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.item:has(img){padding:0 0 16px;overflow:hidden}
+.item:has(img),.item:has(.scard){padding:0 0 16px;overflow:hidden}
 .gear{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:28px}
 .gear figure{margin:0}
 .gear img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
@@ -127,7 +170,7 @@ nav a{text-decoration:none}
 .also em{font-style:normal;color:var(--sky);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:16px}
 footer{border-top:1px solid var(--line);padding:44px 0 60px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px;line-height:1.6;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.live i,.wall.flick .wall-line{animation:none}.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -137,28 +180,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <nav>
 <a href="#box">The box</a>
 <a href="#pass">Pie Pass</a>
-<a href="#wall">The wall</a>
+<a href="#wall">Dedications</a>
+<a href="#story">The wall</a>
 <a href="#also">More ways to help</a>
 </nav>
 </header>
 
 <section class="hero">
-<div class="wrap">
-<div class="wall" aria-hidden="true">
-<div class="wall-tag">Dedications</div>
-<div class="wall-line" id="heroLine">Thank you, Santa Cruz</div>
+<div class="stage">
+<div class="stage-pic" id="stagePic">
+<div class="stage-inner" id="stageInner">
+<img src="/img/wall-blank.webp" width="1600" height="877" alt="Inside Pleasure Downtown: the LED wall above the counter, with three people standing under it">
+<div class="stage-wall">
+<div class="wall-line" id="heroLine" style="position:absolute;inset:0">Thank you, Santa Cruz</div>
+<iframe id="liveWall" title="The Pleasure Downtown LED wall, live" data-src="https://wall.buildernight.co/wall?sim=1" scrolling="no" tabindex="-1" style="position:relative;opacity:0;transition:opacity .6s"></iframe>
 </div>
-<div class="wall-cap small"><span>The 21-foot wall above our counter, 1415 Pacific Ave.</span><span>Example dedications</span></div>
-<div class="hero-grid">
+</div>
+<div class="stage-fade"></div>
+<div class="live"><i></i><span id="liveTxt">The wall, live right now</span></div>
+</div>
+<div class="stage-copy">
 <div class="stack">
-<div class="eyebrow">This winter · Downtown Santa Cruz</div>
+<div class="eyebrow">This winter · 1415 Pacific Ave</div>
 <h1>Support your<br>local pizza</h1>
 </div>
 <div class="stack">
-<p class="lede">Give pizza this year. One box: Pleasure Downtown gear, whole pies whenever you want them, and your words on our wall.</p>
+<p class="lede">Give pizza this year. One box: Pleasure Downtown gear, whole pies whenever you want them, and your words on our 21-foot wall.</p>
 <div class="cta">
 <a href="#box" class="btn">Pick your size</a>
-<a href="https://order.pleasure.pizza" class="btn ghost">Order pizza</a>
+<a href="#story" class="btn ghost">About the wall</a>
 </div>
 </div>
 </div>
@@ -189,11 +239,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <b>Tee</b><i>Black or ice blue</i>
 </div>
 <div class="item" data-item="pass">
-<svg viewBox="0 0 96 72" aria-hidden="true"><g id="pass2"><rect x="22" y="10" width="62" height="38" fill="#fff" transform="rotate(8 53 29)"/></g><rect x="10" y="22" width="62" height="38" fill="#fff"/><rect x="10" y="22" width="62" height="8" fill="#000"/><rect x="15" y="35" width="26" height="6" fill="#ff4d6d"/><rect x="15" y="45" width="20" height="3" fill="#888"/><rect x="15" y="51" width="16" height="3" fill="#bbb"/><path d="M50 35h4v4h-4zM58 35h8v4h-8zM50 43h8v4h-8zM62 43h4v4h-4zM50 51h4v4h-4zM58 51h8v4h-8z" fill="#000"/></svg>
+<img id="passImg" src="/img/pass-card.webp" width="840" height="480" loading="lazy" alt="A Pie Pass card with its number and scan code" style="aspect-ratio:1;object-fit:contain;background:#0c0b0c;padding:14px">
 <b id="passName">2 Pie Passes</b><i>One 18&Prime; pie each, any kind</i>
 </div>
 <div class="item" data-item="card">
-<svg viewBox="0 0 96 72" aria-hidden="true"><rect x="14" y="14" width="68" height="44" fill="#0b0b0b" stroke="#ff4d6d" stroke-width="2.5"/><path d="M24 30c7-8 14-8 26-4" stroke="#ff4d6d" stroke-width="2.5" fill="none"/><rect x="24" y="40" width="30" height="4" fill="#ff3fc4"/><text x="72" y="50" text-anchor="end" font-family="Arial Narrow,Arial" font-weight="700" font-size="11" fill="#f5f5f5">#047</text></svg>
+<div style="aspect-ratio:1;display:flex;align-items:center;padding:14px"><svg class="scard" viewBox="0 0 350 200" role="img" aria-label="Supporter card, styled like the LED wall">
+<defs><pattern id="led2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#17161c"/><circle cx="2" cy="2" r="1.1" fill="#26242c"/></pattern>
+<filter id="glo2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="350" height="200" fill="#060607"/>
+<rect x="12" y="12" width="326" height="74" fill="url(#led2)" stroke="#000" stroke-width="3"/>
+<text x="175" y="62" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="35" textLength="296" lengthAdjust="spacingAndGlyphs" fill="#ff3fc4" filter="url(#glo2)">YOUR WORDS HERE</text>
+<text x="16" y="116" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="13" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#10c7e7">PLEASURE DOWNTOWN · SUPPORTER</text>
+<text x="16" y="158" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="44" fill="#f5f5f5">NO. 047</text>
+<text x="16" y="182" font-family="Barlow,Arial,sans-serif" font-size="11.5" fill="#a8a4a8">Scan to put your dedication on the wall.</text>
+<g transform="translate(262,106)"><rect width="76" height="76" fill="#fff"/><path d="M6 6h20v20H6zM50 6h20v20H50zM6 50h20v20H6zM11 11v10h10V11zM55 11v10h10V11zM11 55v10h10V55zM32 6h6v6h-6zM38 14h6v8h-6zM32 26h8v6h-8zM6 32h8v6H6zM18 34h10v6H18zM44 32h8v8h-8zM58 32h12v6H58zM32 44h8v8h-8zM46 46h8v6h-8zM60 44h10v10H60zM34 58h10v12H34zM50 58h6v12h-6zM62 60h8v10h-8z" fill="#000" fill-rule="evenodd"/></g>
+</svg></div>
 <b>Supporter card</b><i>Your words on the wall</i>
 </div>
 </div>
@@ -221,6 +281,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 
 <section id="pass">
 <div class="wrap two">
+<div class="cards">
+<img class="pcard" src="/img/pass-card.webp" width="840" height="480" loading="lazy" alt="The Pie Pass card that comes in the box: Pleasure Downtown, Pie Pass, one 18 inch pie any kind, number 0047, with a scan code">
 <div class="phone" aria-hidden="true">
 <div class="phone-in">
 <div class="ppass">
@@ -233,6 +295,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="s">STAFF: SLIDE TO REDEEM</div>
 </div>
 </div>
+</div>
+<div class="small" style="text-align:center">The card in your box, and the pass it opens.</div>
 </div>
 <div class="stack">
 <div class="eyebrow">The Pie Pass</div>
@@ -249,20 +313,66 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 
 <section id="wall">
 <div class="wrap">
-<div class="stack" style="max-width:680px">
+<div class="stack" style="max-width:700px">
 <div class="eyebrow">Large box only</div>
 <h2>Your words, 21 feet wide</h2>
-<p class="lede">The Large box comes with a dedication on the LED wall above our counter. A name, a birthday, a thank-you. It runs with the other supporters' all through the holidays.</p>
+<p class="lede">The Large box comes with a supporter card. Scan it and you get the wall's remote on your phone: type a dedication, pick a color, send. It joins the other supporters' on the wall all through the holidays.</p>
 </div>
-<div class="shop">
-<img src="/img/wall-blank.webp" width="1600" height="877" loading="lazy" alt="The LED wall above the counter at Pleasure Downtown, with three people standing under it">
-<div class="shop-line" id="shopLine" aria-live="polite">Happy 40th, Dave</div>
-</div>
+<div class="remote">
+<div>
+<div class="wall" id="tryWall" aria-hidden="true"><div class="wall-tag">Dedications</div><div class="wall-line" id="shopLine" aria-live="polite">Happy 40th, Dave</div></div>
 <div class="try">
 <input id="dedIn" type="text" maxlength="36" placeholder="Type yours to try it" aria-label="Try a dedication">
-<a href="#box" class="btn" id="dedBtn">Get the Large box</a>
 </div>
-<p class="small" style="margin-top:12px">This is a preview. The real one is sent from the supporter card in your box, and we read every dedication before it goes up.</p>
+<div class="chips" role="group" aria-label="Dedication color">
+<span>Color</span>
+<button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
+<button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
+<button type="button" style="--c:#3dd6c4" data-c="#3dd6c4" aria-pressed="false" aria-label="Teal"></button>
+<button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
+</div>
+</div>
+<div class="stack">
+<svg class="scard" viewBox="0 0 350 200" role="img" aria-label="Supporter card, styled like the LED wall">
+<defs><pattern id="led" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#17161c"/><circle cx="2" cy="2" r="1.1" fill="#26242c"/></pattern>
+<filter id="glo" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="350" height="200" fill="#060607"/>
+<rect x="12" y="12" width="326" height="74" fill="url(#led)" stroke="#000" stroke-width="3"/>
+<text x="175" y="62" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="35" textLength="296" lengthAdjust="spacingAndGlyphs" fill="#ff3fc4" filter="url(#glo)">YOUR WORDS HERE</text>
+<text x="16" y="116" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="13" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#10c7e7">PLEASURE DOWNTOWN · SUPPORTER</text>
+<text x="16" y="158" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="44" fill="#f5f5f5">NO. 047</text>
+<text x="16" y="182" font-family="Barlow,Arial,sans-serif" font-size="11.5" fill="#a8a4a8">Scan to put your dedication on the wall.</text>
+<g transform="translate(262,106)"><rect width="76" height="76" fill="#fff"/><path d="M6 6h20v20H6zM50 6h20v20H50zM6 50h20v20H6zM11 11v10h10V11zM55 11v10h10V11zM11 55v10h10V55zM32 6h6v6h-6zM38 14h6v8h-6zM32 26h8v6h-8zM6 32h8v6H6zM18 34h10v6H18zM44 32h8v8h-8zM58 32h12v6H58zM32 44h8v8h-8zM46 46h8v6h-8zM60 44h10v10H60zM34 58h10v12H34zM50 58h6v12h-6zM62 60h8v10h-8z" fill="#000" fill-rule="evenodd"/></g>
+</svg>
+<a href="#box" class="btn">Get the Large</a>
+</div>
+</div>
+<p class="small" style="margin-top:12px">This is a preview. The real one is sent from your supporter card, and we read every dedication before it goes up.</p>
+</div>
+</section>
+
+<section id="story">
+<div class="wrap">
+<div class="stack" style="max-width:700px">
+<div class="eyebrow">The story of the wall</div>
+<h2>We hung a 21-foot screen over the counter</h2>
+<p class="lede">This fall we rebuilt the shop around one idea: a pizza place should be fun to stand in. So the wall above the counter is an LED screen, 21 feet wide, and we wrote the software that runs it ourselves.</p>
+<p>Most of the day it's a calm neon sign. A few times a day it wakes up. It's what you're watching at the top of this page.</p>
+</div>
+<div class="stats">
+<div><b>21 ft</b><span>wide, 3½ feet tall</span></div>
+<div><b>983,040</b><span>pixels, 2,560 across</span></div>
+<div><b>10+</b><span>games and widgets so far</span></div>
+<div><b>Mondays</b><span>Builder Night, 5–7 PM</span></div>
+</div>
+<div class="does">
+<div><b>Play it from your phone</b><span>Scan the code on the wall and your phone is the controller. Phone Pong, Slice Run and a sideways block game.</span></div>
+<div><b>The Aquarium</b><span>Kids build a fish on a phone and it swims across the wall for the rest of the day.</span></div>
+<div><b>Santa Cruz, live</b><span>Weather and ocean, what's on in town this week, local flyers, and Santa Cruz trivia.</span></div>
+<div><b>Holiday shows</b><span>Animations made for the wall, like the Pizza Machine, plus Halloween and Thanksgiving shows that run with the menu TVs.</span></div>
+<div><b>Photos and video</b><span>It plays those too, at 21 feet.</span></div>
+<div><b>New: dedications</b><span>Supporters' words, in the rotation all through the holidays. That part is up to you.</span></div>
+</div>
 </div>
 </section>
 
@@ -331,7 +441,6 @@ function setSize(k) {
   $("sizeWord").textContent = s.word; $("price").textContent = s.price;
   $("contents").innerHTML = s.list.map(function (t) { return "<li>" + t + "</li>"; }).join("");
   $("hatName").textContent = s.hat[0]; $("hatSub").textContent = s.hat[1]; $("passName").textContent = s.pass;
-  $("pass2").style.display = k === "large" ? "" : "none";
   document.querySelectorAll(".item").forEach(function (el) {
     var it = el.dataset.item;
     el.style.display = (k === "small" && (it === "tee" || it === "card")) ? "none" : "";
@@ -348,11 +457,12 @@ var EX = ["Thank you, Santa Cruz", "Happy 40th, Dave", "Maya + Jo · 10 years", 
 var i = 0, typed = "";
 function fit(el, t) { el.textContent = t; el.style.fontSize = Math.min(6.2, 175 / Math.max(1, t.length)).toFixed(2) + "cqw"; }
 function show(el, t) { el.style.opacity = 0; setTimeout(function () { fit(el, t); el.style.opacity = 1; }, 350); }
-fit($("heroLine"), EX[0]); fit($("shopLine"), EX[1]);
+function fitHero(t) { var el = $("heroLine"); el.textContent = t; el.style.fontSize = Math.min(104, 2800 / Math.max(1, t.length)).toFixed(0) + "px"; }
+fitHero(EX[0]); fit($("shopLine"), EX[1]);
 $("shopLine").style.transition = "opacity .35s";
 setInterval(function () {
   i = (i + 1) % EX.length;
-  show($("heroLine"), EX[i]);
+  var hl = $("heroLine"); hl.style.opacity = 0; setTimeout(function () { fitHero(EX[i]); hl.style.opacity = 1; }, 350);
   if (!typed) show($("shopLine"), EX[(i + 1) % EX.length]);
 }, 3600);
 $("dedIn").addEventListener("input", function (e) {
@@ -360,6 +470,25 @@ $("dedIn").addEventListener("input", function (e) {
   fit($("shopLine"), typed || EX[(i + 1) % EX.length]);
   $("shopLine").style.opacity = 1;
 });
+
+/* Dedication color + neon warm-up */
+document.querySelectorAll(".chips button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    var l = $("shopLine"); l.style.color = b.dataset.c; l.style.textShadow = "0 0 .6cqw " + b.dataset.c;
+    var w = $("tryWall"); w.classList.remove("flick"); void w.offsetWidth; w.classList.add("flick");
+  });
+});
+
+/* Hero: scale the shop photo to the page, and play the real wall where the wall is */
+function scaleStage() { $("stageInner").style.transform = "scale(" + $("stagePic").clientWidth / 1600 + ")"; }
+scaleStage(); addEventListener("resize", scaleStage);
+(function () {
+  var f = $("liveWall"), ok = false;
+  f.addEventListener("load", function () { ok = true; f.style.opacity = 1; $("heroLine").style.display = "none"; });
+  f.src = f.dataset.src;
+  setTimeout(function () { if (!ok) $("liveTxt").textContent = "Example dedications"; }, 8000);
+})();
 
 /* The pass clock ticks, like the real one */
 function tick() { $("pclock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }); }
