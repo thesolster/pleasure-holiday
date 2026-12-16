@@ -67,6 +67,13 @@ nav a{text-decoration:none}
 .items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .item{background:#0c0b0c;border:1px solid var(--line);padding:22px 10px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:opacity .25s}
 .item svg{width:100%;max-width:150px;height:auto}
+.item img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.item:has(img){padding:0 0 16px;overflow:hidden}
+.gear{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:28px}
+.gear figure{margin:0}
+.gear img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.gear figcaption{margin-top:6px;font-size:13px;color:var(--mute);line-height:1.25}
+@media(max-width:820px){.gear{grid-template-columns:repeat(3,1fr)}}
 .item b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;letter-spacing:.05em;text-transform:uppercase;line-height:1.05}
 .item i{font-style:normal;font-size:14px;color:var(--mute);line-height:1.25}
 .item.off{opacity:.22}
@@ -174,11 +181,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="box">
 <div class="items">
 <div class="item" data-item="hat">
-<svg viewBox="0 0 96 72" aria-hidden="true"><path d="M14 46c0-20 14-32 34-32s34 12 34 32z" fill="#9fd4ea"/><path d="M48 14v32" stroke="#7fb9d1" stroke-width="2"/><path d="M10 46h76l6 10c-22-6-62-6-88 0z" fill="#86c3db"/><rect x="36" y="26" width="24" height="14" fill="#111"/><path d="M40 35c4-5 8-5 16-3" stroke="#ff4d6d" stroke-width="2" fill="none"/></svg>
+<img src="/img/hat-black.webp" width="720" height="720" loading="lazy" alt="Black Pleasure Downtown hat with a stitched logo patch">
 <b id="hatName">Hat</b><i id="hatSub">Black or powder blue</i>
 </div>
 <div class="item" data-item="tee">
-<svg viewBox="0 0 96 72" aria-hidden="true"><path d="M30 8l-22 12 8 14 10-5v37h44V29l10 5 8-14-22-12c-4 6-32 6-36 0z" fill="#1c1b1d" stroke="#3a363a" stroke-width="1.5"/><path d="M36 36c6-7 12-7 24-4" stroke="#ff4d6d" stroke-width="2.5" fill="none"/><path d="M40 43h16" stroke="#10c7e7" stroke-width="2"/></svg>
+<img src="/img/tee-black-back.webp" width="720" height="720" loading="lazy" alt="Back of the black Pleasure Downtown tee with the large logo">
 <b>Tee</b><i>Black or ice blue</i>
 </div>
 <div class="item" data-item="pass">
@@ -198,6 +205,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="small">Or buy it at the counter. You pick sizes and colors at pickup, from what's on the shelf.</div>
 </div>
 </div>
+</div>
+<div class="eyebrow" style="margin-top:44px">The gear</div>
+<div class="gear">
+<figure><img src="/img/hat-black.webp" width="720" height="720" loading="lazy" alt="Black hat"><figcaption>Hat · black</figcaption></figure>
+<figure><img src="/img/hat-blue-p.webp" width="720" height="720" loading="lazy" alt="Powder blue hat"><figcaption>Hat · powder blue</figcaption></figure>
+<figure><img src="/img/tee-black-front.webp" width="720" height="720" loading="lazy" alt="Black tee, front, small logo on the chest"><figcaption>Tee · black, front</figcaption></figure>
+<figure><img src="/img/tee-black-back.webp" width="720" height="720" loading="lazy" alt="Black tee, back, large logo"><figcaption>Tee · black, back</figcaption></figure>
+<figure><img src="/img/tee-blue-front.webp" width="720" height="720" loading="lazy" alt="Ice blue tee, front, small logo on the chest"><figcaption>Tee · ice blue, front</figcaption></figure>
+<figure><img src="/img/tee-blue-back-p.webp" width="720" height="720" loading="lazy" alt="Ice blue tee, back, large logo"><figcaption>Tee · ice blue, back</figcaption></figure>
 </div>
 <p class="small" style="margin-top:16px">Limited run. When the hats and tees are gone, the boxes are gone. Pie Passes never expire.</p>
 </div>
