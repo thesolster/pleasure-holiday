@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support Your Local Pizza · Pleasure Downtown</title>
-<meta name="description" content="Gift cards ($40 gets you $50), $25 hats and shirts with a free slice, and office lunch from Pleasure Downtown, 1415 Pacific Ave, Santa Cruz.">
+<meta name="description" content="The Large Pleasure Box ($100) and Small Pleasure Box ($50): hats, tees and Pie Passes from Pleasure Downtown, 1415 Pacific Ave, Santa Cruz. Plus gift cards and office lunch.">
 <meta property="og:title" content="Support Your Local Pizza · Pleasure Downtown">
 <meta property="og:image" content="https://pleasure-holiday-sols-projects-d57bfb97.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Pay $40, give $50. Plus $25 hats and tees with a free slice, and office lunch this winter.">
+<meta property="og:description" content="Give pizza this year. The Large Pleasure Box: a hat, a tee and two 18&Prime; pies, $100. The Small: $50.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -19,6 +19,19 @@ a{color:#10c7e7}a:hover{color:#f5f5f5}
 .hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;background:#ff4d6d;color:#000;text-decoration:none;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.btn:hover{color:#000;background:#ff7089}
+.eyebrow{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;color:#10c7e7;text-transform:uppercase}
+.h2{margin:0;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:44px;line-height:.95;text-transform:uppercase}
+.small{font-size:14px;line-height:1.45;color:#a8a4a8}
+.inbox{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.inbox li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #2a272a}
+.inbox li b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:22px;line-height:1.1;color:#ff4d6d;min-width:28px}
+.price{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.step{border-top:2px solid #ff4d6d;padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.step .n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase}
+.step p{margin:0}
 </style>
 
 </head>
@@ -28,8 +41,9 @@ a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
 <header style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
 <img src="/logo.svg" alt="Pleasure Downtown" style="width: 240px; height: auto; display: block">
 <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="#boxes" style="text-decoration: none">The boxes</a>
+<a href="#how" style="text-decoration: none">How it works</a>
 <a href="#gift-cards" style="text-decoration: none">Gift cards</a>
-<a href="#merch" style="text-decoration: none">Hats &amp; shirts</a>
 <a href="#offices" style="text-decoration: none">Office lunch</a>
 <a href="#free" style="text-decoration: none">Free ways to help</a>
 </nav>
@@ -39,75 +53,119 @@ a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
 <div style="display: flex; flex-direction: column; gap: 24px">
 <div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">THIS WINTER · 1415 PACIFIC AVE</div>
 <h1 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-weight: 800; font-size: clamp(56px, 9vw, 112px); line-height: 0.95; text-transform: uppercase; color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,0.55), 0 0 72px rgba(255,77,109,0.3)">Support your<br>local pizza</h1>
-<p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 1.5">Winter downtown is slow, and the people who love this place are why we're still here. Grab a gift card for someone, rock a hat, or send your office our way. Every bit keeps the ovens hot.</p>
+<p style="margin: 0; max-width: 620px; font-size: 20px; line-height: 1.5">Winter downtown is slow, and the people who love this place are why we're still here. This year, give pizza: a hat, a tee and two big pies in one box. Every box keeps the ovens hot.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
-<a href="#gift-cards" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #ff4d6d; color: #000000; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Buy a gift card</a>
+<a href="#boxes" class="btn">See the boxes</a>
 <a href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 2px solid #666266; color: #f5f5f5; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Order pizza</a>
 </div>
 </div>
 <img class="photo" src="/img/hero.webp" width="960" height="1200" alt="Woman in a powder blue Pleasure Downtown cap and black tee with the big Pleasure Downtown logo on the back, smiling over her shoulder inside the shop" style="aspect-ratio: 4/5; border: 1px solid #2a272a">
 </section>
 
-<section id="gift-cards" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">GIFT CARDS</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 44px; line-height: 0.95; text-transform: uppercase">Pay $40. Give $50.</h2>
-<p style="margin: 0; max-width: 520px">This season, a $50 Pleasure Downtown gift card costs $40. Stuff a stocking, thank a coworker, or keep it for yourself.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #a8a4a8">Holiday price while it lasts. Buy online, grab one at the counter, or call and we'll have it ready.</p>
+<section id="boxes" style="border-top: 1px solid #2a272a">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 660px">
+<div class="eyebrow">The holiday gift</div>
+<h2 class="h2">Two boxes. Both full of pizza.</h2>
+<p style="margin: 0">Each box has Pleasure Downtown gear and Pie Passes, good for a whole 18&Prime; pie, any kind, whenever you want it. Buy online and pick up at the shop, or grab one at the counter.</p>
 </div>
-<div style="background: #141214; border: 1px solid #2a272a; padding: 40px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #2a272a; padding-bottom: 16px">
-<span style="font-weight: 600">Gift card value</span>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">$50</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start">
+
+<div style="border: 2px solid #ff4d6d; background: #141214; display: flex; flex-direction: column">
+<img class="photo" src="/img/tee-blue-back.webp" width="800" height="1000" loading="lazy" alt="Man in a black Pleasure Downtown cap and ice blue tee showing the big logo on the back" style="aspect-ratio: 4/3; object-position: center 30%">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div class="eyebrow" style="color: #ff4d6d">The big one</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div class="h2" style="font-size: 40px">Large<br>Pleasure Box</div>
+<div class="price">$100</div>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #2a272a; padding-bottom: 16px">
-<span style="font-weight: 600">You pay</span>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; color: #ff4d6d; font-variant-numeric: tabular-nums">$40</span>
+<ul class="inbox">
+<li><b>1</b><span><strong>Pleasure hat.</strong> Black or powder blue.</span></li>
+<li><b>1</b><span><strong>Pleasure Downtown tee.</strong> Black or ice blue, logo front and back.</span></li>
+<li><b>2</b><span><strong>Pie Passes.</strong> Each one is a whole 18&Prime; pie, any kind. No expiration.</span></li>
+<li><b>1</b><span><strong>Numbered supporter card,</strong> with a dedication on our 21-foot wall. Say anything nice.</span></li>
+</ul>
+<div class="small">Packed in a pizza box. About $130 of pizza and gear.</div>
+<a data-link="largeBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
+<div class="small" style="text-align: center">or at the counter · 1415 Pacific Ave</div>
 </div>
-<a data-link="giftCards" href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: #ff4d6d; color: #000000; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Buy a gift card</a>
-<div style="font-size: 14px; color: #a8a4a8; text-align: center">or call <a href="tel:+18316007859">831-600-7859</a></div>
+</div>
+
+<div style="border: 1px solid #2a272a; background: #141214; display: flex; flex-direction: column">
+<img class="photo" src="/img/hat-blue.webp" width="800" height="1000" loading="lazy" alt="Woman in a powder blue Pleasure Downtown cap and ice blue tee" style="aspect-ratio: 4/3; object-position: center 25%">
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div class="eyebrow">The stocking stuffer</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div class="h2" style="font-size: 40px">Small<br>Pleasure Box</div>
+<div class="price">$50</div>
+</div>
+<ul class="inbox">
+<li><b>1</b><span><strong>Hat or tee.</strong> Your pick.</span></li>
+<li><b>1</b><span><strong>Pie Pass.</strong> A whole 18&Prime; pie, any kind. No expiration.</span></li>
+</ul>
+<div class="small">About $65 of pizza and gear.</div>
+<a data-link="smallBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
+<div class="small" style="text-align: center">or at the counter · 1415 Pacific Ave</div>
+</div>
+</div>
+
+</div>
+<p class="small" style="margin: 0; max-width: 660px">You pick sizes and colors when you pick up, from what's on the shelf. It's a limited run: when the hats and tees are gone, the boxes are gone.</p>
+</div>
+</section>
+
+<section id="how" style="border-top: 1px solid #2a272a">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 660px">
+<div class="eyebrow">How it works</div>
+<h2 class="h2">Buy it. Give it. Eat it.</h2>
+</div>
+<div class="steps">
+<div class="step"><div class="n">1 · Buy a box</div><p>Online for pickup, or at the counter. Come by, pick your sizes and colors, and we hand you the box.</p></div>
+<div class="step"><div class="n">2 · Give it away</div><p>Or keep it. Inside are Pie Pass cards, one for each pie. Hand one to a friend if you like; each card works on its own.</p></div>
+<div class="step"><div class="n">3 · Scan the card</div><p>The code on a Pie Pass opens your pass on your phone. Nothing to download and no account.</p></div>
+<div class="step"><div class="n">4 · Show it, get a pie</div><p>Show the pass at the counter and our crew slides it to redeem. One pass, one 18&Prime; pie, any kind. It never expires.</p></div>
+</div>
+<div style="background: #141214; border: 1px solid #2a272a; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center">
+<div>
+<div class="eyebrow" style="color: #ff4d6d">Large box only</div>
+<div class="h2" style="font-size: 32px; margin-top: 8px">Your words on the big wall</div>
+</div>
+<p style="margin: 0">Scan your supporter card and write a short dedication: a name, a birthday, a thank-you. It runs on the 21-foot LED wall above our counter all through the holidays.</p>
 </div>
 </div>
 </section>
 
 <section id="merch" style="border-top: 1px solid #2a272a">
-<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #10c7e7">HATS &amp; SHIRTS</div>
-<h2 style="margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 44px; line-height: 0.95; text-transform: uppercase">Wear it. Get a slice.</h2>
-<p style="margin: 0">New Pleasure Downtown hats and shirts are in. $25 each, or <a data-link="pair" href="https://order.pleasure.pizza">$45 for a hat and a tee</a>. Every one comes with a free slice. Grab yours at the counter at 1415 Pacific Ave.</p>
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="eyebrow">Just the gear</div>
+<h2 class="h2">Wear it. Get a slice.</h2>
+<p style="margin: 0">Hats and tees are also sold on their own at the counter. Every one comes with a free slice.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<div style="background: #141214; border: 1px solid #2a272a; display: flex; flex-direction: column">
-<img class="photo" src="/img/hat-blue.webp" width="800" height="1000" loading="lazy" alt="Woman in a powder blue Pleasure Downtown cap and ice blue tee" style="aspect-ratio: 4/5">
-<div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px">
-<div><div style="font-weight: 600; font-size: 20px">Pleasure hat</div><div style="font-size: 14px; color: #a8a4a8">Black or powder blue · free slice included</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums">$25</span>
-<a data-link="hat" href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: #ff4d6d; color: #000000; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Buy online</a>
-<span style="font-size: 14px; color: #a8a4a8">or at the counter · 1415 Pacific Ave</span>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
+<div><div style="font-weight: 600">Pleasure hat</div><div class="small">Black or powder blue · free slice included</div></div>
+<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">$25</span>
 </div>
-</div>
-<div style="background: #141214; border: 1px solid #2a272a; display: flex; flex-direction: column">
-<img class="photo" src="/img/tee-black.webp" width="800" height="1000" loading="lazy" alt="Man in a black Pleasure Downtown cap and black tee with the small logo on the chest" style="aspect-ratio: 4/5">
-<div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px">
-<div><div style="font-weight: 600; font-size: 20px">Pleasure Downtown tee</div><div style="font-size: 14px; color: #a8a4a8">Black or ice blue · logo front and back · free slice included</div></div>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums">$25</span>
-<a data-link="tee" href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: #ff4d6d; color: #000000; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Buy online</a>
-<span style="font-size: 14px; color: #a8a4a8">or at the counter · 1415 Pacific Ave</span>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid #2a272a">
+<div><div style="font-weight: 600">Pleasure Downtown tee</div><div class="small">Black or ice blue · logo front and back · free slice included</div></div>
+<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 28px; font-variant-numeric: tabular-nums">$25</span>
 </div>
 </div>
-<div style="border: 1px solid #ff4d6d; display: flex; flex-direction: column">
-<img class="photo" src="/img/tee-blue-back.webp" width="800" height="1000" loading="lazy" alt="Man in a black Pleasure Downtown cap and ice blue tee showing the big logo on the back" style="aspect-ratio: 4/5">
-<div style="padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.12em; color: #ff4d6d">THE SUPPORTER BUNDLE</div>
-<div style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 28px; line-height: 1; text-transform: uppercase">Hat + tee + $25 gift card</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #a8a4a8">The gift for the pizza person in your life.</p>
-<span style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums">$65</span><span style="font-size: 14px; color: #a8a4a8">A $75 value</span>
-<a data-link="bundle" href="https://order.pleasure.pizza" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: #ff4d6d; color: #000000; text-decoration: none; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">Buy online</a>
-<div style="font-size: 14px; color: #a8a4a8; text-align: center">or call <a href="tel:+18316007859">831-600-7859</a> to hold one</div>
 </div>
+</section>
+
+<section id="gift-cards" style="border-top: 1px solid #2a272a">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="eyebrow">Gift cards</div>
+<h2 class="h2">Last minute? Send one now.</h2>
+<p style="margin: 0; max-width: 520px">Pleasure Downtown e-gift cards arrive by email in minutes. Any amount from $5 to $500, good on anything on the menu.</p>
 </div>
+<div style="background: #141214; border: 1px solid #2a272a; padding: 40px; display: flex; flex-direction: column; gap: 16px">
+<a data-link="giftCards" href="https://order.toasttab.com/egiftcards/pleasure-pizza-downtown" class="btn">Send an e-gift card</a>
+<div class="small" style="text-align: center">or buy one at the counter · <a href="tel:+18316007859">831-600-7859</a></div>
 </div>
 </div>
 </section>
@@ -178,13 +236,11 @@ a:focus-visible{outline:2px solid #10c7e7;outline-offset:2px}
 </div>
 <script>
 /* ONLINE STORE LINKS: paste each Toast link here when it's live, then redeploy.
-   Anything left blank keeps pointing to order.pleasure.pizza. */
+   Anything left blank keeps the link already in the page. */
 var LINKS = {
-  giftCards: "",   // Toast e-gift card page ($40 for a $50 card)
-  hat:       "",   // Pleasure hat, $25
-  tee:       "",   // Pleasure Downtown tee, $25
-  pair:      "",   // Hat + tee, $45
-  bundle:    ""    // Supporter Bundle, $65
+  largeBox:  "",   // Large Pleasure Box, $100 (online, pickup)
+  smallBox:  "",   // Small Pleasure Box, $50 (online, pickup)
+  giftCards: ""    // e-gift cards (already points to the Toast eGift shop)
 };
 document.querySelectorAll("[data-link]").forEach(function (a) {
   var url = LINKS[a.getAttribute("data-link")];
