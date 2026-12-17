@@ -6,7 +6,7 @@
 <title>Support Your Local Pizza · Pleasure Downtown</title>
 <meta name="description" content="The Pleasure Box, $100: a hat, a tee, two whole pies and your words on our 21-foot wall. From Pleasure Downtown, 1415 Pacific Ave, Santa Cruz.">
 <meta property="og:title" content="Support Your Local Pizza · Pleasure Downtown">
-<meta property="og:image" content="https://pleasure-holiday-sols-projects-d57bfb97.vercel.app/img/og.jpg">
+<meta property="og:image" content="https://box.pleasuredowntown.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Give pizza this year. The Pleasure Box, $100: a hat, a tee, two whole pies and your words on our 21-foot wall.">
 
@@ -258,19 +258,53 @@ nav a{text-decoration:none}
 footer{border-top:1px solid var(--line);padding:32px 0 40px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:15px;line-height:1.6;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.ded-bulb,.ded-text span,.ded-tick div{animation:none}.live i,.wall.flick .wall-line{animation:none}.ppass .sw i{animation:none;left:39%}.wall-line{transition:none}html{scroll-behavior:auto}}
+
+/* ---- Dec 17: phone first ---- */
+.facts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:620px;text-shadow:none}
+.facts li{position:relative;padding-left:18px;font-size:16px;line-height:1.4;color:#d6d2d6}
+.facts li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--coral)}
+.facts b{color:var(--ink);font-weight:600}
+.buyrow .btn{flex:1 0 100%}
+.stage.demo .live i{display:none}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.pic{margin:0}
+.pic img{display:block;width:100%;height:auto;border-radius:10px}
+#story .stats{grid-template-columns:repeat(2,1fr);margin:0;align-content:start}
+.how.two-up{grid-template-columns:minmax(0,1fr)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,9,10,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.buybar.on{transform:none}
+.buybar span{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;line-height:1.2;overflow:hidden}
+.buybar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 19px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.buybar i{font-style:normal;font-size:13.5px;color:var(--mute)}
+.buybar .btn{flex:0 0 auto;min-height:46px;padding:0 20px;font-size:19px;white-space:nowrap}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+@media(max-width:560px){
+  .stage.demo .stage-pic{width:170%;margin-left:-35%}
+  .stage.demo .stage-copy{margin-top:-48cqw}
+  .stage.demo .live{top:31cqw;right:calc(35cqw + 12px)}
+}
+@media(min-width:641px){
+  .buybar{display:none}body{padding-bottom:0}
+  .buyrow .btn{flex:0 0 auto}
+  .how.two-up{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+}
+@media(min-width:900px){
+  .duo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:center}
+  #story .duo{align-items:end}
+}
+@media(prefers-reduced-motion:reduce){.buybar{transition:none}}
 </style>
 </head>
 <body>
 
 <section class="hero" id="top">
-<div class="stage">
+<div class="stage demo" id="stage">
 <div class="stage-pic" id="stagePic">
 <div class="stage-inner" id="stageInner">
 <img src="/img/wall-blank.webp" width="1600" height="877" alt="Inside Pleasure Downtown: the LED wall above the counter, with Sol, the owner, in the middle of three people standing under it">
 <div class="stage-wall">
-<div class="wall-line" id="heroLine" style="position:absolute;inset:0">Thank you, Santa Cruz</div>
-<iframe id="liveWall" title="The Pleasure Downtown LED wall, live" data-src="https://wall.buildernight.co/wall?sim=1" scrolling="no" tabindex="-1" style="position:relative;opacity:0;transition:opacity .6s"></iframe>
-<div class="ded" id="ded" aria-hidden="true">
+<iframe id="liveWall" title="The Pleasure Downtown LED wall, live" data-src="https://wall.buildernight.co/wall?sim=1" scrolling="no" tabindex="-1" style="position:relative;opacity:0;transition:opacity .6s" hidden></iframe>
+<div class="ded on" id="ded" aria-hidden="true">
 <div class="ded-tag">Dedicated by supporter no. 047</div>
 <div class="ded-text"></div>
 <div class="ded-tick"><div>Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave <b>&#9670;</b> Maya + Jo &middot; 10 years <b>&#9670;</b> Go Banana Slugs <b>&#9670;</b> For Grandpa Lou <b>&#9670;</b> Congrats, Class of 2027 <b>&#9670;</b> Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave</div></div>
@@ -278,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </div>
 <div class="stage-fade"></div>
-<div class="live"><i></i><span id="liveTxt">The wall, live right now</span><button type="button" id="backLive" hidden>Back to the live wall</button></div>
+<div class="live"><i></i><span id="liveTxt">Example dedication</span><button type="button" id="backLive">See the wall live</button></div>
 </div>
 <div class="stage-copy">
 <div class="eyebrow pitch-eye">Support your local pizza</div>
@@ -298,13 +332,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </div></li>
 </ol>
-<div class="cta buyrow"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.<br>Can't make it in? <a href="sms:+16507960903">Text us</a> after you order and we'll ship it. Postage is extra, at cost.</span></div>
+<div class="cta buyrow"><a href="https://order.pleasure.pizza" data-buy class="btn" id="heroBuy">Get the box · $100</a></div>
+<ul class="facts">
+<li><b>Only 100 boxes.</b> Order by Dec 23 to have it for Christmas.</li>
+<li><b>More than $100 at the counter,</b> and an easy gift to give.</li>
+<li><b>Pick up at 1415 Pacific Ave</b> and choose your size and color there. Can't make it in? <a href="sms:+16507960903">Text us</a> and we'll ship it at cost.</li>
+</ul>
 </div>
 </div>
 </section>
 
 <section id="why">
-<div class="wrap">
+<div class="wrap duo">
 <div class="note stack">
 <div class="eyebrow">A letter from Sol</div>
 <p>Hey friends,</p>
@@ -316,19 +355,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <p>Thanks for a big year. See you at the shop.</p>
 <div class="sig">Sol</div>
 </div>
+<figure class="pic"><img src="/img/crew.webp" width="1000" height="900" loading="lazy" alt="Two people at a table in the shop sharing pepperoni slices, one in the black hat and the ice blue tee"></figure>
 </div>
 </section>
 
 <section id="box">
 <div class="wrap">
 <div class="eyebrow">How it works</div>
-<h2 class="h2s">Three things to know</h2>
-<div class="how">
-<div>
-<div class="how-vis"><img src="/img/c4-hat-black.webp" width="900" height="707" loading="lazy" alt="Black hat"><img src="/img/c4-tee-black.webp" width="900" height="899" loading="lazy" alt="Black tee, back"></div>
-<b>Buy online, pick up at the shop</b>
-<p>Order on Toast, then come by 1415 Pacific Ave. Choose your hat and tee from what's on the shelf: black or blue, in your size.</p>
-</div>
+<h2 class="h2s">Two things to know</h2>
+<div class="how two-up">
 <div id="pass">
 <div class="how-vis"><img src="/img/pass-card.webp" width="840" height="480" loading="lazy" alt="A Pie Pass card with its number and scan code" class="tilt"></div>
 <b>Two Pie Passes</b>
@@ -350,7 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <p>Scan your supporter card, type your words and pick a color. We read it, then it runs on the wall through the holidays. <a href="#top" id="tryTop">Try it up top.</a></p>
 </div>
 </div>
-<div class="cta" style="align-items:center;margin-top:28px"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Limited run. When the hats and tees are gone, the boxes are gone.</span></div>
+<div class="cta" style="align-items:center;margin-top:28px"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Only 100 boxes. When they're gone, they're gone.</span></div>
 </div>
 </section>
 
@@ -364,14 +399,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="also">
 <a data-link="giftCards" href="https://order.toasttab.com/egiftcards/pleasure-pizza-downtown"><b>E-gift cards</b><span>Emailed in minutes. Any amount from $5 to $500.</span><em>Send one →</em></a>
 <a href="sms:+16507960903"><b>Office lunch</b><span>From $16 a person, or a Party Pack for $125. Text Sol a day ahead.</span><em>Text 650-796-0903 →</em></a>
-<a href="#top" id="gearLink"><b>Hats &amp; tees</b><span>$25 each at the counter. Every one comes with a free slice.</span><em>1415 Pacific Ave</em></a>
+<a href="https://maps.google.com/?q=Pleasure+Pizza+1415+Pacific+Ave+Santa+Cruz+CA" target="_blank" rel="noopener"><b>Hats &amp; tees</b><span>$25 each at the counter. Every one comes with a free slice.</span><em>Get directions →</em></a>
 </div>
 <p class="small" style="margin-top:28px">Free ways to help: leave us two sentences on Google or Yelp, or come to Builder Night, Mondays 5–7 PM.</p>
 </div>
 </section>
 
 <section id="story">
-<div class="wrap">
+<div class="wrap duo">
 <div class="note stack">
 <div class="eyebrow">The story of the wall</div>
 <h2 class="h2s">A sign that wakes up</h2>
@@ -412,6 +447,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </div>
 
+<div class="buybar" id="buybar" aria-hidden="true"><span><b>The Pleasure Box</b><i>Only 100 boxes</i></span><a href="https://order.pleasure.pizza" data-buy class="btn" tabindex="-1">Get it · $100</a></div>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
 <div class="sheet-in">
 <div class="sheet-top"><b id="sheetT">Your words on the wall</b><button type="button" id="sheetDone">Done</button></div>
@@ -446,17 +483,12 @@ var FALLBACK = "https://order.pleasure.pizza";
 function $(id) { return document.getElementById(id); }
 document.querySelectorAll("[data-buy]").forEach(function (a) { a.href = LINKS.largeBox || FALLBACK; });
 if (LINKS.giftCards) document.querySelector('[data-link="giftCards"]').href = LINKS.giftCards;
-$("gearLink").addEventListener("click", function (e) { e.preventDefault(); });
 
 /* The wall: example dedications, and the try-it box */
 var EX = ["Thank you, Santa Cruz", "Happy 40th, Dave", "Maya + Jo · 10 years", "Go Banana Slugs", "For Grandpa Lou", "Congrats, Class of 2027"];
 var i = 0, typed = "";
 function fit(el, t) { el.textContent = t; el.style.fontSize = Math.min(6.2, 175 / Math.max(1, t.length)).toFixed(2) + "cqw"; }
 function show(el, t) { el.style.opacity = 0; setTimeout(function () { fit(el, t); el.style.opacity = 1; }, 350); }
-function fitHero(t) { var el = $("heroLine"); el.textContent = t; el.style.fontSize = Math.min(104, 2800 / Math.max(1, t.length)).toFixed(0) + "px"; }
-fitHero(EX[0]);
-setInterval(function () { i = (i + 1) % EX.length; var hl = $("heroLine"); hl.style.opacity = 0; setTimeout(function () { fitHero(EX[i]); hl.style.opacity = 1; }, 350); }, 3600);
-
 /* Hat and tee cards show the blue one on hover */
 document.querySelectorAll(".card img[data-alt]").forEach(function (im) {
   var a = im.closest("a"), base = im.getAttribute("src"), alt = im.dataset.alt; new Image().src = alt;
@@ -480,36 +512,44 @@ function playDed(t) {
   var cx = playDed.cx || (playDed.cx = document.createElement("canvas").getContext("2d"));
   cx.font = "700 100px 'Barlow Condensed','Arial Narrow',sans-serif";
   var w100 = cx.measureText(t.toUpperCase()).width + t.length * 5;
-  var size = Math.min(132, 1470 / Math.max(1, w100) * 100).toFixed(0) + "px";
+  var crop = isPhone() && !live;   /* on phones the header shows the middle of the wall, bigger */
   dedTexts.forEach(function (el) {
-    el.textContent = ""; el.style.color = dedColor; el.style.fontSize = size;
+    var room = (crop && el.closest("#ded")) ? 760 : 1470;
+    el.textContent = ""; el.style.color = dedColor; el.style.fontSize = Math.min(132, room / Math.max(1, w100) * 100).toFixed(0) + "px";
     t.split("").forEach(function (ch, k) { var sp = document.createElement("span"); sp.textContent = ch === " " ? "\u00a0" : ch; sp.style.animationDelay = (k * 0.045).toFixed(2) + "s"; el.appendChild(sp); });
   });
 }
+/* The header opens on example dedications; the real wall loads only when asked for */
+var live = false, exI = 0;
+function label() { $("liveTxt").textContent = live ? "The wall, live right now" : (typed ? "Preview: your dedication" : "Example dedication"); $("backLive").textContent = live ? "Back to dedications" : "See the wall live"; }
 function dedMode(on) {
-  $("ded").classList.toggle("on", on); $("backLive").hidden = !on;
-  $("liveTxt").textContent = on ? "Preview: your dedication" : "The wall, live right now";
+  live = !on; $("ded").classList.toggle("on", on); $("stage").classList.toggle("demo", on);
+  var f = $("liveWall"); f.hidden = on;
+  if (!on && !f.src) { f.addEventListener("load", function () { f.style.opacity = 1; }); f.src = f.dataset.src; }
+  label(); scaleStage();
 }
+setInterval(function () { if (live || typed || !$("sheet").hidden || document.hidden) return; exI = (exI + 1) % EX.length; playDed(EX[exI]); }, 4200);
 var dedTimer, SAMPLE = "Your words here";
 function setDed(v, from) {
   typed = v.trim();
   [$("dedIn"), $("dedIn2")].forEach(function (inp) { if (inp !== from) inp.value = v; });
   clearTimeout(dedTimer);
-  if (!typed) { dedMode(false); playDed(SAMPLE); return; }
-  dedMode(true); dedTimer = setTimeout(function () { playDed(typed); }, 180);
+  dedMode(true);
+  if (!typed) { playDed(EX[exI]); return; }
+  dedTimer = setTimeout(function () { playDed(typed); }, 180);
 }
 $("dedIn").addEventListener("input", function (e) { setDed(e.target.value, e.target); });
 $("dedIn2").addEventListener("input", function (e) { setDed(e.target.value, e.target); });
-$("backLive").addEventListener("click", function () { setDed("", null); });
+$("backLive").addEventListener("click", function () { if (live) dedMode(true); else dedMode(false); });
 $("tryTop").addEventListener("click", function (e) { if (isPhone()) { e.preventDefault(); openSheet(); } else setTimeout(function () { $("dedIn").focus(); }, 500); });
 
 document.querySelectorAll(".chips button").forEach(function (b) {
   b.addEventListener("click", function () {
     document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.c === b.dataset.c)); });
-    dedColor = b.dataset.c; playDed(typed || SAMPLE); dedMode(true);
+    dedColor = b.dataset.c; playDed(typed || EX[exI]); dedMode(true);
   });
   /* hovering a swatch previews that color on the wall */
-  b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || SAMPLE); dedMode(true); } dedTexts.forEach(function (el) { el.style.color = b.dataset.c; }); });
+  b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || EX[exI]); dedMode(true); } dedTexts.forEach(function (el) { el.style.color = b.dataset.c; }); });
   b.addEventListener("mouseleave", function () { dedTexts.forEach(function (el) { el.style.color = dedColor; }); });
 });
 
@@ -567,12 +607,14 @@ addEventListener("resize", function () { if (!$("sheet").hidden) fitSheet(); });
 /* Hero: scale the shop photo to the page, and play the real wall where the wall is */
 function scaleStage() { $("stageInner").style.transform = "scale(" + $("stagePic").clientWidth / 1600 + ")"; }
 scaleStage(); addEventListener("resize", scaleStage);
-(function () {
-  var f = $("liveWall"), ok = false;
-  f.addEventListener("load", function () { ok = true; f.style.opacity = 1; $("heroLine").style.display = "none"; });
-  f.src = f.dataset.src;
-  setTimeout(function () { if (!ok) $("liveTxt").textContent = "Example dedications"; }, 8000);
-})();
+playDed(EX[0]); label();
+document.fonts && document.fonts.ready.then(function () { if (!typed) playDed(EX[exI]); });
+
+/* Phones: a buy bar stays at the bottom once the first button has scrolled away */
+if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+  var on = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+  $("buybar").classList.toggle("on", on); $("buybar").setAttribute("aria-hidden", String(!on)); $("buybar").querySelector("a").tabIndex = on ? 0 : -1;
+}).observe($("heroBuy"));
 
 </script>
 </body>
