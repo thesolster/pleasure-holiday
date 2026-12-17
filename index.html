@@ -83,6 +83,8 @@ nav a{text-decoration:none}
 .lab{display:block;padding:8px 12px 12px}
 .lab b{display:block;font-family:Barlow,sans-serif;font-weight:600;font-size:16px;line-height:1.2}
 .lab i{display:block;font-style:normal;font-size:13.5px;line-height:1.3;color:#55505a;margin-top:2px}
+.phone-only{display:none}
+@media(max-width:560px){.desk{display:none}.phone-only{display:inline}}
 .card.words{padding:4px 2px 12px;justify-content:space-between;gap:8px;background:#e9e9e9}
 .card.words:hover{transform:none;box-shadow:none}
 .card.words:focus-within{box-shadow:0 0 0 3px var(--led)}
@@ -121,6 +123,22 @@ nav a{text-decoration:none}
 .ded-tick div{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
 .ded-tick b{color:#ffc247;font-weight:600;padding:0 18px}
 @keyframes tick{to{transform:translateX(-100%)}}
+
+
+/* phone sheet for trying a dedication */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:flex;align-items:flex-start;justify-content:center;overflow:auto}
+.sheet[hidden]{display:none}
+.sheet-in{width:100%;max-width:560px;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-top b{font:600 20px Barlow,sans-serif}
+.sheet-top button{min-height:44px;padding:0 6px 0 16px;background:none;border:0;color:var(--sky);font:600 18px Barlow,sans-serif;cursor:pointer}
+.sheet-wall{position:relative;width:100%;overflow:hidden;border:3px solid #000;outline:1px solid #3a363a;box-shadow:0 0 30px rgba(255,63,196,.35)}
+.sheet-scale{position:absolute;left:0;top:0;width:1600px;height:240px;transform-origin:0 0}
+.sheet input{height:52px;padding:0 14px;background:#fff;color:#141214;border:2px solid var(--led);border-radius:6px;font:500 18px Barlow,sans-serif}
+.sheet .chips{margin:0;gap:12px}
+.sheet .chips button{width:44px;height:44px;border-radius:50%}
+.sheet .btn{align-self:stretch}
+@media(max-width:560px){.card.words input{pointer-events:none}.card.words{cursor:pointer}}
 
 /* the pass card and the supporter card */
 .cards{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -235,7 +253,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <iframe id="liveWall" title="The Pleasure Downtown LED wall, live" data-src="https://wall.buildernight.co/wall?sim=1" scrolling="no" tabindex="-1" style="position:relative;opacity:0;transition:opacity .6s"></iframe>
 <div class="ded" id="ded" aria-hidden="true">
 <div class="ded-tag">Dedicated by supporter no. 047</div>
-<div class="ded-text" id="dedText"></div>
+<div class="ded-text"></div>
 <div class="ded-tick"><div>Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave <b>&#9670;</b> Maya + Jo &middot; 10 years <b>&#9670;</b> Go Banana Slugs <b>&#9670;</b> For Grandpa Lou <b>&#9670;</b> Congrats, Class of 2027 <b>&#9670;</b> Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave</div></div>
 </div>
 </div>
@@ -251,7 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <li><a class="card" href="#box" style="--bg:#e6e6e5" data-bg="#e6e6e5" data-bg-alt="#ebebea"><span class="vis"><img src="/img/c-hat-black.webp" data-alt="/img/c-hat-blue.webp" width="960" height="720" alt="Black Pleasure Downtown hat"></span><span class="lab"><b>A hat</b><i>Black or powder blue</i></span></a></li>
 <li><a class="card" href="#box" style="--bg:#e4e4e3" data-bg="#e4e4e3" data-bg-alt="#e7e7e6"><span class="vis"><img src="/img/c-tee-black.webp" data-alt="/img/c-tee-blue.webp" width="960" height="720" alt="Black Pleasure Downtown tee, back"></span><span class="lab"><b>A tee</b><i>Black or ice blue</i></span></a></li>
 <li><a class="card" href="#pass"><span class="vis passv" aria-hidden="true"><span class="pc one"><em>PIE PASS</em><u></u><s></s></span><span class="pc two"><em>PIE PASS</em><u></u><s></s></span></span><span class="lab"><b>Two whole pies</b><i>Any 18&Prime;, any time</i></span></a></li>
-<li class="wide"><div class="card words" id="wordsCard"><span class="lab"><b>Your words on the wall</b><i>All 21 feet of it. Type here and watch it up top:</i></span>
+<li class="wide"><div class="card words" id="wordsCard"><span class="lab"><b>Your words on the wall</b><i><span class="desk">All 21 feet of it. Type here and watch it up top:</span><span class="phone-only">All 21 feet of it. Tap to try it.</span></i></span>
 <input id="dedIn" type="text" maxlength="32" placeholder="Happy birthday, Dave" aria-label="Try a dedication on the wall">
 <div class="chips" role="group" aria-label="Dedication color">
 <button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
@@ -454,6 +472,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </footer>
 
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+<div class="sheet-in">
+<div class="sheet-top"><b id="sheetT">Your words on the wall</b><button type="button" id="sheetDone">Done</button></div>
+<div class="sheet-wall" id="sheetWall"><div class="sheet-scale" id="sheetScale">
+<div class="ded on" aria-hidden="true">
+<div class="ded-tag">Dedicated by supporter no. 047</div>
+<div class="ded-text"></div>
+<div class="ded-tick"><div>Thank you, Santa Cruz <b>&#9670;</b> Happy 40th, Dave <b>&#9670;</b> Maya + Jo &middot; 10 years <b>&#9670;</b> Go Banana Slugs <b>&#9670;</b> For Grandpa Lou <b>&#9670;</b> Congrats, Class of 2027</div></div>
+</div>
+</div></div>
+<input id="dedIn2" type="text" maxlength="32" placeholder="Happy birthday, Dave" aria-label="Your dedication" enterkeyhint="done" autocomplete="off">
+<div class="chips" role="group" aria-label="Dedication color">
+<button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
+<button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
+<button type="button" style="--c:#3dd6c4" data-c="#3dd6c4" aria-pressed="false" aria-label="Teal"></button>
+<button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
+</div>
+<p class="small">This is a preview of the 21-foot wall above our counter. Every box comes with one real dedication.</p>
+<a href="#box" class="btn" id="sheetBuy">Get the box · $100</a>
+</div>
+</div>
+
 <script>
 /* ONLINE STORE LINKS: paste each Toast link here when it's live, then redeploy.
    Anything left blank keeps the link already in the page. */
@@ -487,46 +527,69 @@ document.querySelectorAll(".card img[data-alt]").forEach(function (im) {
   a.addEventListener("mouseleave", function () { set(false); }); a.addEventListener("blur", function () { set(false); });
 });
 
-/* Try a dedication: it plays on the wall in the photo */
+/* Try a dedication: it plays on the wall in the photo, and in a full-screen sheet on phones */
 var dedColor = "#ff3fc4";
-(function bulbs() {
-  var d = $("ded"), n = 0;
+document.querySelectorAll(".ded").forEach(function (d) {
+  var n = 0;
   function add(x, y) { var b = document.createElement("i"); b.className = "ded-bulb"; b.style.left = x + "px"; b.style.top = y + "px"; b.style.animationDelay = (-(n++ % 3) * 0.4) + "s"; d.appendChild(b); }
   for (var x = 8; x <= 1582; x += 39.35) { add(x, 7); }
   for (var y = 45; y <= 195; y += 37.5) { add(1582, y); }
   for (var x2 = 1582; x2 >= 8; x2 -= 39.35) { add(x2, 223); }
   for (var y2 = 195; y2 >= 45; y2 -= 37.5) { add(8, y2); }
-})();
+});
+var dedTexts = document.querySelectorAll(".ded-text");
 function playDed(t) {
-  var el = $("dedText"); el.textContent = ""; el.style.color = dedColor;
   var cx = playDed.cx || (playDed.cx = document.createElement("canvas").getContext("2d"));
   cx.font = "700 100px 'Barlow Condensed','Arial Narrow',sans-serif";
   var w100 = cx.measureText(t.toUpperCase()).width + t.length * 5;
-  el.style.fontSize = Math.min(132, 1470 / Math.max(1, w100) * 100).toFixed(0) + "px";
-  t.split("").forEach(function (ch, k) { var sp = document.createElement("span"); sp.textContent = ch === " " ? "\u00a0" : ch; sp.style.animationDelay = (k * 0.045).toFixed(2) + "s"; el.appendChild(sp); });
+  var size = Math.min(132, 1470 / Math.max(1, w100) * 100).toFixed(0) + "px";
+  dedTexts.forEach(function (el) {
+    el.textContent = ""; el.style.color = dedColor; el.style.fontSize = size;
+    t.split("").forEach(function (ch, k) { var sp = document.createElement("span"); sp.textContent = ch === " " ? "\u00a0" : ch; sp.style.animationDelay = (k * 0.045).toFixed(2) + "s"; el.appendChild(sp); });
+  });
 }
 function dedMode(on) {
   $("ded").classList.toggle("on", on); $("backLive").hidden = !on;
   $("liveTxt").textContent = on ? "Preview: your dedication" : "The wall, live right now";
 }
-var dedTimer;
-$("dedIn").addEventListener("input", function (e) {
-  typed = e.target.value.trim();
-  if (!typed) { dedMode(false); return; }
-  dedMode(true); clearTimeout(dedTimer); dedTimer = setTimeout(function () { playDed(typed); }, 180);
-});
-$("backLive").addEventListener("click", function () { $("dedIn").value = ""; typed = ""; dedMode(false); });
-$("tryTop").addEventListener("click", function () { setTimeout(function () { $("dedIn").focus(); }, 500); });
+var dedTimer, SAMPLE = "Your words here";
+function setDed(v, from) {
+  typed = v.trim();
+  [$("dedIn"), $("dedIn2")].forEach(function (inp) { if (inp !== from) inp.value = v; });
+  clearTimeout(dedTimer);
+  if (!typed) { dedMode(false); playDed(SAMPLE); return; }
+  dedMode(true); dedTimer = setTimeout(function () { playDed(typed); }, 180);
+}
+$("dedIn").addEventListener("input", function (e) { setDed(e.target.value, e.target); });
+$("dedIn2").addEventListener("input", function (e) { setDed(e.target.value, e.target); });
+$("backLive").addEventListener("click", function () { setDed("", null); });
+$("tryTop").addEventListener("click", function (e) { if (isPhone()) { e.preventDefault(); openSheet(); } else setTimeout(function () { $("dedIn").focus(); }, 500); });
 
 document.querySelectorAll(".chips button").forEach(function (b) {
   b.addEventListener("click", function () {
-    document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    dedColor = b.dataset.c; playDed(typed || "Your words here"); dedMode(true);
+    document.querySelectorAll(".chips button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.c === b.dataset.c)); });
+    dedColor = b.dataset.c; playDed(typed || SAMPLE); dedMode(true);
   });
   /* hovering a swatch previews that color on the wall */
-  b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || "Your words here"); dedMode(true); } $("dedText").style.color = b.dataset.c; });
-  b.addEventListener("mouseleave", function () { $("dedText").style.color = dedColor; });
+  b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || SAMPLE); dedMode(true); } dedTexts.forEach(function (el) { el.style.color = b.dataset.c; }); });
+  b.addEventListener("mouseleave", function () { dedTexts.forEach(function (el) { el.style.color = dedColor; }); });
 });
+
+/* Phones: the dedication opens as a sheet, with the wall right above the keyboard */
+function isPhone() { return matchMedia("(max-width:560px)").matches; }
+function fitSheet() { var w = $("sheetWall").clientWidth; $("sheetScale").style.transform = "scale(" + w / 1600 + ")"; $("sheetWall").style.height = (240 * w / 1600) + "px"; }
+function openSheet() {
+  $("sheet").hidden = false; document.body.style.overflow = "hidden"; fitSheet(); playDed(typed || SAMPLE);
+  setTimeout(function () { $("dedIn2").focus(); }, 60);
+}
+function closeSheet() { $("sheet").hidden = true; document.body.style.overflow = ""; }
+$("wordsCard").addEventListener("click", function (e) { if (isPhone()) { e.preventDefault(); $("dedIn").blur(); openSheet(); } });
+$("dedIn").addEventListener("focus", function () { if (isPhone()) { this.blur(); openSheet(); } });
+$("sheetDone").addEventListener("click", closeSheet);
+$("sheetBuy").addEventListener("click", closeSheet);
+$("sheet").addEventListener("click", function (e) { if (e.target === this) closeSheet(); });
+addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("sheet").hidden) closeSheet(); });
+addEventListener("resize", function () { if (!$("sheet").hidden) fitSheet(); });
 
 /* Hero: scale the shop photo to the page, and play the real wall where the wall is */
 function scaleStage() { $("stageInner").style.transform = "scale(" + $("stagePic").clientWidth / 1600 + ")"; }
