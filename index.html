@@ -274,8 +274,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <h1 class="pitch-h">The Pleasure Box</h1>
 <p class="pitch-sub">For $100, you get:</p>
 <ol class="gets">
-<li><a class="card" href="#box" data-prod="hat"><span class="vis prod"><img src="/img/c3-hat-black.webp" data-alt="/img/c3-hat-blue.webp" width="900" height="702" alt="Black Pleasure Downtown hat"></span><span class="lab"><b>A hat</b><i>Black or powder blue</i></span></a></li>
-<li><a class="card" href="#box" data-prod="tee"><span class="vis prod"><img src="/img/c3-tee-black.webp" data-alt="/img/c3-tee-blue.webp" width="900" height="897" alt="Black Pleasure Downtown tee, back"></span><span class="lab"><b>A tee</b><i>Black or ice blue</i></span></a></li>
+<li><a class="card" href="#box" data-prod="hat"><span class="vis prod"><img src="/img/c4-hat-black.webp" data-alt="/img/c4-hat-blue.webp" width="900" height="707" alt="Black Pleasure Downtown hat"></span><span class="lab"><b>A hat</b><i>Black or powder blue</i></span></a></li>
+<li><a class="card" href="#box" data-prod="tee"><span class="vis prod"><img src="/img/c4-tee-black.webp" data-alt="/img/c4-tee-blue.webp" width="900" height="899" alt="Black Pleasure Downtown tee, back"></span><span class="lab"><b>A tee</b><i>Black or ice blue</i></span></a></li>
 <li><a class="card" href="#pass"><span class="vis passv" aria-hidden="true"><span class="pc one"><em>PIE PASS</em><u></u><s></s></span><span class="pc two"><em>PIE PASS</em><u></u><s></s></span></span><span class="lab"><b>Two whole pies</b><i>Any 18&Prime;, any time</i></span></a></li>
 <li class="wide"><div class="card words" id="wordsCard"><span class="lab"><b>Your words on the wall</b><i><span class="desk">All 21 feet of it. Type here and watch it up top:</span><span class="phone-only">All 21 feet of it. Tap to try it.</span></i></span>
 <input id="dedIn" type="text" maxlength="32" placeholder="Happy birthday, Dave" aria-label="Try a dedication on the wall">
@@ -287,7 +287,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </div></li>
 </ol>
-<div class="cta buyrow"><a href="#box" class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.</span></div>
+<div class="cta buyrow"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.</span></div>
 </div>
 </div>
 </section>
@@ -334,7 +334,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="name">The Pleasure Box</div>
 <div class="price" id="price">$100</div>
 <ul class="list" id="contents"></ul>
-<a id="buyBtn" data-link="largeBox" href="https://order.pleasure.pizza" class="btn">Buy online · pick up</a>
+<a id="buyBtn" data-buy href="https://order.pleasure.pizza" class="btn">Get the box · $100</a>
 <div class="small">Or buy it at the counter. You pick sizes and colors at pickup, from what's on the shelf.</div>
 </div>
 </div>
@@ -394,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="remote">
 <div class="stack">
 <p>Your dedication gets the whole wall: your words across all 21 feet, lit up letter by letter, with the lights chasing around the edge. Then it takes its turn with the other supporters' through the holidays.</p>
-<div class="cta"><a href="#top" class="btn" id="tryTop">Try yours on the wall</a><a href="#box" class="btn ghost">Get the box</a></div>
+<div class="cta"><a href="#top" class="btn" id="tryTop">Try yours on the wall</a><a href="https://order.pleasure.pizza" data-buy class="btn ghost">Get the box</a></div>
 </div>
 <div class="stack">
 <svg class="scard" viewBox="0 0 350 200" role="img" aria-label="Supporter card, styled like the LED wall">
@@ -442,10 +442,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <section id="why">
 <div class="wrap">
 <div class="note stack">
-<div class="eyebrow">A note from Sol</div>
-<p>Winter is the slow season downtown. The students go home, the rain comes in, and Pacific Ave gets quiet.</p>
-<p>We spent this year rebuilding the shop: a new name, a new menu, new booths and a very large screen. The people who make your pizza are the same ones who made it before, and I'd like to keep it that way through to spring.</p>
-<p>If this place has ever fed you after a show or a long day, a box is the best way to help. You get more pizza than you paid for. We get through the winter.</p>
+<div class="eyebrow">A letter from Sol</div>
+<p>Hey friends,</p>
+<p>If Pleasure Downtown gave you something this year, here's an easy way to give back.</p>
+<p>We spent the year making sure this town has a place to gather, a place to build and a place to make community. That's why there's a 21-foot wall of light over the pizza case. It's why you can play Pong on it with your phone, and why the builders show up on Monday nights.</p>
+<p>A place like that costs something to keep going, and winter is our slow season. So we made something very cool for you to support it with.</p>
+<p>The Pleasure Box is $100. You get a hat, a shirt and two large pizzas. Pick the pizzas up whenever you like. All you need is your pass. Keep it, or give it to somebody who deserves a pizza.</p>
+<p>Every box also gets a spot on the wall. Write a dedication to your kid, your crew, your dog or your favorite slice, and it runs up there through the holidays.</p>
+<p>Thanks for a big year. See you at the shop.</p>
 <div><div class="sig">Sol</div><div class="small">Owner, Pleasure Downtown</div></div>
 </div>
 </div>
@@ -485,7 +489,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="sheet-top"><b id="psheetT"></b><button type="button" id="psheetDone">Done</button></div>
 <div id="pbody" class="pbody"></div>
 <p class="small" id="pnote"></p>
-<a href="#box" class="btn" id="psheetBuy">Get the box · $100</a>
+<a href="https://order.pleasure.pizza" data-buy class="btn" id="psheetBuy">Get the box · $100</a>
 </div>
 </div>
 
@@ -507,7 +511,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
 </div>
 <p class="small">This is a preview of the 21-foot wall above our counter. Every box comes with one real dedication.</p>
-<a href="#box" class="btn" id="sheetBuy">Get the box · $100</a>
+<a href="https://order.pleasure.pizza" data-buy class="btn" id="sheetBuy">Get the box · $100</a>
 </div>
 </div>
 
@@ -515,7 +519,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 /* ONLINE STORE LINKS: paste each Toast link here when it's live, then redeploy.
    Anything left blank keeps the link already in the page. */
 var LINKS = {
-  largeBox:  "",   // The Pleasure Box, $100 (online, pickup)
+  largeBox:  "",   // The Pleasure Box, $100 on Toast. Every "Get the box" button goes here.
   giftCards: ""    // e-gift cards (already points to the Toast eGift shop)
 };
 var FALLBACK = "https://order.pleasure.pizza";
@@ -523,7 +527,7 @@ var FALLBACK = "https://order.pleasure.pizza";
 /* The box */
 function $(id) { return document.getElementById(id); }
 $("contents").innerHTML = ["<strong>A hat and a tee.</strong>", "<strong>2 Pie Passes.</strong> Two whole 18\u2033 pies, any kind.", "<strong>Numbered supporter card</strong> with a dedication on our wall.", "Packed in a pizza box."].map(function (t) { return "<li>" + t + "</li>"; }).join("");
-$("buyBtn").href = LINKS.largeBox || FALLBACK;
+document.querySelectorAll("[data-buy]").forEach(function (a) { a.href = LINKS.largeBox || FALLBACK; });
 if (LINKS.giftCards) document.querySelector('[data-link="giftCards"]').href = LINKS.giftCards;
 $("gearLink").addEventListener("click", function (e) { e.preventDefault(); });
 
