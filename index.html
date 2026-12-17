@@ -138,6 +138,9 @@ nav a{text-decoration:none}
 .sheet .chips{margin:0;gap:12px}
 .sheet .chips button{width:44px;height:44px;border-radius:50%}
 .sheet .btn{align-self:stretch}
+.pfig{margin:0;border-radius:10px;overflow:hidden;background:#e6e6e5}
+.pfig img{display:block;width:100%;height:auto}
+.pfig figcaption{padding:10px 14px 12px;color:#141214;font:600 17px Barlow,sans-serif}
 @media(max-width:560px){.card.words input{pointer-events:none}.card.words{cursor:pointer}}
 
 /* the pass card and the supporter card */
@@ -266,8 +269,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <h1 class="pitch-h">The Pleasure Box</h1>
 <p class="pitch-sub">For $100, you get:</p>
 <ol class="gets">
-<li><a class="card" href="#box" style="--bg:#e6e6e5" data-bg="#e6e6e5" data-bg-alt="#ebebea"><span class="vis"><img src="/img/c-hat-black.webp" data-alt="/img/c-hat-blue.webp" width="960" height="720" alt="Black Pleasure Downtown hat"></span><span class="lab"><b>A hat</b><i>Black or powder blue</i></span></a></li>
-<li><a class="card" href="#box" style="--bg:#e4e4e3" data-bg="#e4e4e3" data-bg-alt="#e7e7e6"><span class="vis"><img src="/img/c-tee-black.webp" data-alt="/img/c-tee-blue.webp" width="960" height="720" alt="Black Pleasure Downtown tee, back"></span><span class="lab"><b>A tee</b><i>Black or ice blue</i></span></a></li>
+<li><a class="card" href="#box" data-prod="hat" style="--bg:#e6e6e5" data-bg="#e6e6e5" data-bg-alt="#ebebea"><span class="vis"><img src="/img/c-hat-black.webp" data-alt="/img/c-hat-blue.webp" width="960" height="720" alt="Black Pleasure Downtown hat"></span><span class="lab"><b>A hat</b><i>Black or powder blue</i></span></a></li>
+<li><a class="card" href="#box" data-prod="tee" style="--bg:#e4e4e3" data-bg="#e4e4e3" data-bg-alt="#e7e7e6"><span class="vis"><img src="/img/c-tee-black.webp" data-alt="/img/c-tee-blue.webp" width="960" height="720" alt="Black Pleasure Downtown tee, back"></span><span class="lab"><b>A tee</b><i>Black or ice blue</i></span></a></li>
 <li><a class="card" href="#pass"><span class="vis passv" aria-hidden="true"><span class="pc one"><em>PIE PASS</em><u></u><s></s></span><span class="pc two"><em>PIE PASS</em><u></u><s></s></span></span><span class="lab"><b>Two whole pies</b><i>Any 18&Prime;, any time</i></span></a></li>
 <li class="wide"><div class="card words" id="wordsCard"><span class="lab"><b>Your words on the wall</b><i><span class="desk">All 21 feet of it. Type here and watch it up top:</span><span class="phone-only">All 21 feet of it. Tap to try it.</span></i></span>
 <input id="dedIn" type="text" maxlength="32" placeholder="Happy birthday, Dave" aria-label="Try a dedication on the wall">
@@ -472,6 +475,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 </div>
 </footer>
 
+<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="psheetT" hidden>
+<div class="sheet-in">
+<div class="sheet-top"><b id="psheetT"></b><button type="button" id="psheetDone">Done</button></div>
+<figure class="pfig"><img id="pimg1" width="960" height="720" alt=""><figcaption id="pcap1"></figcaption></figure>
+<figure class="pfig"><img id="pimg2" width="960" height="720" alt=""><figcaption id="pcap2"></figcaption></figure>
+<p class="small" id="pnote"></p>
+<a href="#box" class="btn" id="psheetBuy">Get the box · $100</a>
+</div>
+</div>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
 <div class="sheet-in">
 <div class="sheet-top"><b id="sheetT">Your words on the wall</b><button type="button" id="sheetDone">Done</button></div>
@@ -574,6 +587,25 @@ document.querySelectorAll(".chips button").forEach(function (b) {
   b.addEventListener("mouseenter", function () { if (!$("ded").classList.contains("on")) { playDed(typed || SAMPLE); dedMode(true); } dedTexts.forEach(function (el) { el.style.color = b.dataset.c; }); });
   b.addEventListener("mouseleave", function () { dedTexts.forEach(function (el) { el.style.color = dedColor; }); });
 });
+
+/* Phones: tapping the hat or the tee blows it up and shows both colors */
+var PRODS = {
+  hat: { t: "The hat", a: ["/img/c-hat-black.webp", "Black"], b: ["/img/c-hat-blue.webp", "Powder blue"], n: "One hat comes in the box. Pick your color at pickup." },
+  tee: { t: "The tee", a: ["/img/c-tee-black.webp", "Black"], b: ["/img/c-tee-blue.webp", "Ice blue"], n: "Small logo on the front, big one on the back. One tee comes in the box. Pick your size and color at pickup." }
+};
+function closeP() { $("psheet").hidden = true; document.body.style.overflow = ""; }
+document.querySelectorAll(".card[data-prod]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    if (!isPhone()) return;
+    e.preventDefault(); var p = PRODS[a.dataset.prod];
+    $("psheetT").textContent = p.t; $("pimg1").src = p.a[0]; $("pimg1").alt = p.t + ", " + p.a[1]; $("pcap1").textContent = p.a[1];
+    $("pimg2").src = p.b[0]; $("pimg2").alt = p.t + ", " + p.b[1]; $("pcap2").textContent = p.b[1]; $("pnote").textContent = p.n;
+    $("psheet").hidden = false; $("psheet").scrollTop = 0; document.body.style.overflow = "hidden";
+  });
+});
+$("psheetDone").addEventListener("click", closeP); $("psheetBuy").addEventListener("click", closeP);
+$("psheet").addEventListener("click", function (e) { if (e.target === this) closeP(); });
+addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("psheet").hidden) closeP(); });
 
 /* Phones: the dedication opens as a sheet, with the wall right above the keyboard */
 function isPhone() { return matchMedia("(max-width:560px)").matches; }
