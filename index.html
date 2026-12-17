@@ -139,7 +139,11 @@ nav a{text-decoration:none}
 .sheet .chips button{width:44px;height:44px;border-radius:50%}
 .sheet .btn{align-self:stretch}
 .pfig{margin:0;border-radius:10px;overflow:hidden;background:#e6e6e5}
+.pbody{display:flex;flex-direction:column;gap:14px}
 .pfig img{display:block;width:100%;height:auto}
+.prow{display:grid;grid-template-columns:1fr 1fr}
+.prow span{position:relative;display:block}
+.prow em{position:absolute;left:10px;top:8px;font:600 12px Barlow,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#55505a}
 .pfig figcaption{padding:10px 14px 12px;color:#141214;font:600 17px Barlow,sans-serif}
 @media(max-width:560px){.card.words input{pointer-events:none}.card.words{cursor:pointer}}
 
@@ -478,8 +482,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;
 <div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="psheetT" hidden>
 <div class="sheet-in">
 <div class="sheet-top"><b id="psheetT"></b><button type="button" id="psheetDone">Done</button></div>
-<figure class="pfig"><img id="pimg1" width="960" height="720" alt=""><figcaption id="pcap1"></figcaption></figure>
-<figure class="pfig"><img id="pimg2" width="960" height="720" alt=""><figcaption id="pcap2"></figcaption></figure>
+<div id="pbody" class="pbody"></div>
 <p class="small" id="pnote"></p>
 <a href="#box" class="btn" id="psheetBuy">Get the box · $100</a>
 </div>
@@ -590,16 +593,31 @@ document.querySelectorAll(".chips button").forEach(function (b) {
 
 /* Phones: tapping the hat or the tee blows it up and shows both colors */
 var PRODS = {
-  hat: { t: "The hat", a: ["/img/c-hat-black.webp", "Black"], b: ["/img/c-hat-blue.webp", "Powder blue"], n: "One hat comes in the box. Pick your color at pickup." },
-  tee: { t: "The tee", a: ["/img/c-tee-black.webp", "Black"], b: ["/img/c-tee-blue.webp", "Ice blue"], n: "Small logo on the front, big one on the back. One tee comes in the box. Pick your size and color at pickup." }
+  hat: { t: "The hat", n: "One hat comes in the box. Pick your color at pickup.", c: [
+    { name: "Black", bg: "#e6e6e5", im: [["/img/c-hat-black.webp", ""]] },
+    { name: "Powder blue", bg: "#ebebea", im: [["/img/c-hat-blue.webp", ""]] }] },
+  tee: { t: "The tee", n: "Small logo on the front, big one on the back. One tee comes in the box. Pick your size and color at pickup.", c: [
+    { name: "Black", bg: "#e5e5e4", im: [["/img/sq-tee-black-front.webp", "Front"], ["/img/sq-tee-black-back.webp", "Back"]] },
+    { name: "Ice blue", bg: "#e7e7e6", im: [["/img/sq-tee-blue-front.webp", "Front"], ["/img/sq-tee-blue-back.webp", "Back"]] }] }
 };
 function closeP() { $("psheet").hidden = true; document.body.style.overflow = ""; }
 document.querySelectorAll(".card[data-prod]").forEach(function (a) {
   a.addEventListener("click", function (e) {
     if (!isPhone()) return;
-    e.preventDefault(); var p = PRODS[a.dataset.prod];
-    $("psheetT").textContent = p.t; $("pimg1").src = p.a[0]; $("pimg1").alt = p.t + ", " + p.a[1]; $("pcap1").textContent = p.a[1];
-    $("pimg2").src = p.b[0]; $("pimg2").alt = p.t + ", " + p.b[1]; $("pcap2").textContent = p.b[1]; $("pnote").textContent = p.n;
+    e.preventDefault(); var p = PRODS[a.dataset.prod], body = $("pbody");
+    $("psheetT").textContent = p.t; $("pnote").textContent = p.n; body.textContent = "";
+    p.c.forEach(function (col) {
+      var fig = document.createElement("figure"); fig.className = "pfig"; fig.style.background = col.bg;
+      var row = document.createElement("div"); if (col.im.length > 1) row.className = "prow";
+      col.im.forEach(function (it) {
+        var wrap = document.createElement("span"), im = document.createElement("img");
+        im.src = it[0]; im.alt = p.t + ", " + col.name + (it[1] ? ", " + it[1].toLowerCase() : "");
+        wrap.appendChild(im); if (it[1]) { var em = document.createElement("em"); em.textContent = it[1]; wrap.appendChild(em); }
+        row.appendChild(wrap);
+      });
+      var cap = document.createElement("figcaption"); cap.textContent = col.name;
+      fig.appendChild(row); fig.appendChild(cap); body.appendChild(fig);
+    });
     $("psheet").hidden = false; $("psheet").scrollTop = 0; document.body.style.overflow = "hidden";
   });
 });
@@ -611,12 +629,13 @@ addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("psheet"
 function isPhone() { return matchMedia("(max-width:560px)").matches; }
 function fitSheet() { var w = $("sheetWall").clientWidth; $("sheetScale").style.transform = "scale(" + w / 1600 + ")"; $("sheetWall").style.height = (240 * w / 1600) + "px"; }
 function openSheet() {
-  $("sheet").hidden = false; document.body.style.overflow = "hidden"; fitSheet(); playDed(typed || SAMPLE);
-  setTimeout(function () { $("dedIn2").focus(); }, 60);
+  $("sheet").hidden = false; document.body.style.overflow = "hidden";
+  $("dedIn2").focus({ preventScroll: true });   /* must happen inside the tap itself, or phones won't raise the keyboard */
+  fitSheet(); playDed(typed || SAMPLE);
 }
 function closeSheet() { $("sheet").hidden = true; document.body.style.overflow = ""; }
-$("wordsCard").addEventListener("click", function (e) { if (isPhone()) { e.preventDefault(); $("dedIn").blur(); openSheet(); } });
-$("dedIn").addEventListener("focus", function () { if (isPhone()) { this.blur(); openSheet(); } });
+$("wordsCard").addEventListener("click", function (e) { if (isPhone()) { e.preventDefault(); openSheet(); } });
+$("dedIn").addEventListener("focus", function () { if (isPhone() && $("sheet").hidden) openSheet(); });
 $("sheetDone").addEventListener("click", closeSheet);
 $("sheetBuy").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", function (e) { if (e.target === this) closeSheet(); });
