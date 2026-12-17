@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support Your Local Pizza · Pleasure Downtown</title>
 <meta name="description" content="The Pleasure Box, $100: a hat, a tee, two whole pies and your words on our 21-foot wall. From Pleasure Downtown, 1415 Pacific Ave, Santa Cruz.">
@@ -293,6 +294,18 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   #story .duo{align-items:end}
 }
 @media(prefers-reduced-motion:reduce){.buybar{transition:none}}
+
+/* ---- lighter page: warm paper sections between the dark header and the wall story ---- */
+.light{--ink:#1b181b;--mute:#5d585e;--line:#ddd5c6;--sky:#0a7389;--coral:#c42f4e;background:#f6f1e7;color:var(--ink);border-top-color:#f6f1e7}
+.light + .light{border-top-color:var(--line)}
+.light .btn{background:#ff4d6d;color:#000}
+.light .how p{color:#3b363c}
+.light .how-vis{background:#fff;border:1px solid var(--line)}
+.light .pic img{box-shadow:0 10px 30px rgba(60,40,20,.18)}
+#why.light{background:#fbf8f1}
+#why .note p{font-size:19px}
+.stage-inner img{opacity:.72}
+.stage-fade{height:64%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.42) 30%,rgba(0,0,0,.78) 72%,#000)}
 </style>
 </head>
 <body>
@@ -334,15 +347,15 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 </ol>
 <div class="cta buyrow"><a href="https://order.pleasure.pizza" data-buy class="btn" id="heroBuy">Get the box · $100</a></div>
 <ul class="facts">
-<li><b>Only 100 boxes.</b> Order by Dec 23 to have it for Christmas.</li>
-<li><b>More than $100 at the counter,</b> and an easy gift to give.</li>
+<li><b>Order by Dec 23</b> to have it for Christmas.</li>
+<li><b>An easy gift to give.</b> Bought one at a time, the pies, hat and tee cost more than $100.</li>
 <li><b>Pick up at 1415 Pacific Ave</b> and choose your size and color there. Can't make it in? <a href="sms:+16507960903">Text us</a> and we'll ship it at cost.</li>
 </ul>
 </div>
 </div>
 </section>
 
-<section id="why">
+<section id="why" class="light">
 <div class="wrap duo">
 <div class="note stack">
 <div class="eyebrow">A letter from Sol</div>
@@ -359,7 +372,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 </div>
 </section>
 
-<section id="box">
+<section id="box" class="light">
 <div class="wrap">
 <div class="eyebrow">How it works</div>
 <h2 class="h2s">Two things to know</h2>
@@ -385,12 +398,12 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <p>Scan your supporter card, type your words and pick a color. We read it, then it runs on the wall through the holidays. <a href="#top" id="tryTop">Try it up top.</a></p>
 </div>
 </div>
-<div class="cta" style="align-items:center;margin-top:28px"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Only 100 boxes. When they're gone, they're gone.</span></div>
+<div class="cta" style="align-items:center;margin-top:28px"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.</span></div>
 </div>
 </section>
 
 
-<section id="also">
+<section id="also" class="light">
 <div class="wrap">
 <div class="stack" style="margin-bottom:20px;gap:6px">
 <div class="eyebrow">More ways to help</div>
@@ -447,7 +460,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 </div>
 </div>
 
-<div class="buybar" id="buybar" aria-hidden="true"><span><b>The Pleasure Box</b><i>Only 100 boxes</i></span><a href="https://order.pleasure.pizza" data-buy class="btn" tabindex="-1">Get it · $100</a></div>
+<div class="buybar" id="buybar" aria-hidden="true"><span><b>The Pleasure Box</b><i>Hat, tee, 2 pies + the wall</i></span><a href="https://order.pleasure.pizza" data-buy class="btn" tabindex="-1">Get it · $100</a></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
 <div class="sheet-in">
