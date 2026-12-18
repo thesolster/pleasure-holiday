@@ -524,22 +524,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <div class="sheet-in">
 <div class="sheet-top"><b id="osheetT">Your box</b><button type="button" id="osheetDone">Close</button></div>
 <form id="oform" novalidate>
-<p class="olede" id="olede">Pick your hat and tee, then pay. Your box will be packed and waiting at 1415 Pacific Ave.</p>
-<fieldset><legend>Hat</legend><div class="seg">
-<label><input type="radio" name="hat_color" value="Black" checked><span class="sw" style="background:#141214"></span>Black</label>
-<label><input type="radio" name="hat_color" value="Powder blue"><span class="sw" style="background:#a9cdea"></span>Powder blue</label>
-</div></fieldset>
-<fieldset><legend>Tee</legend><div class="seg">
-<label><input type="radio" name="tee_color" value="Black" checked><span class="sw" style="background:#141214"></span>Black</label>
-<label><input type="radio" name="tee_color" value="Ice blue"><span class="sw" style="background:#cfe6f3"></span>Ice blue</label>
-</div></fieldset>
-<fieldset><legend>Tee size</legend><div class="seg sizes">
-<label><input type="radio" name="tee_size" value="S">S</label>
-<label><input type="radio" name="tee_size" value="M">M</label>
-<label><input type="radio" name="tee_size" value="L">L</label>
-<label><input type="radio" name="tee_size" value="XL">XL</label>
-<label><input type="radio" name="tee_size" value="2XL">2XL</label>
-</div></fieldset>
+<p class="olede" id="olede">Write your words for the wall, then pay. You pick your hat and tee on the next page.</p>
 <label class="lab2" for="oDed">Your words on the wall <i>(optional, 32 characters)</i></label>
 <input id="oDed" name="dedication" type="text" maxlength="32" placeholder="Happy birthday, Dave" autocomplete="off" enterkeyhint="next">
 <div class="dedrow"><div class="chips" role="group" aria-label="Dedication color" id="oChips">
@@ -559,11 +544,11 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="oerr" id="oErr" role="alert" hidden></p>
 <button type="submit" class="btn" id="oGo">Continue to pay · $100</button>
-<p class="onote" id="oNote">Next you pay on our ordering page. Use the same name there so we can match your box.</p>
+<p class="onote" id="oNote">Next you pay on our ordering page and pick your hat and tee. Use the same name there so we can match your box.</p>
 </form>
 <div class="odone" id="oDoneMsg" hidden>
 <h3>Got it. Thank you.</h3>
-<p>Your picks are saved. We'll pack your box and have it waiting at 1415 Pacific Ave.</p>
+<p>Your words are saved. We read every dedication before it goes up on the wall.</p>
 <button type="button" class="btn" id="oDoneBtn">Done</button>
 </div>
 </div>
@@ -726,9 +711,9 @@ if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
     after = isAfter;
     $("oOrderWrap").hidden = !after;
     $("osheetT").textContent = after ? "Finish your box" : "Your box";
-    $("olede").textContent = after ? "Already paid? Tell us your hat, tee and words for the wall, and we'll pack your box." : "Pick your hat and tee, then pay. Your box will be packed and waiting at 1415 Pacific Ave.";
-    $("oGo").textContent = after ? "Save my picks" : "Continue to pay \u00b7 $100";
-    $("oNote").textContent = after ? "Use the name and email from your order so we can match it." : "Next you pay on our ordering page. Use the same name there so we can match your box.";
+    $("olede").textContent = after ? "Already paid? Send us your words for the wall." : "Write your words for the wall, then pay. You pick your hat and tee on the next page.";
+    $("oGo").textContent = after ? "Send my words" : "Continue to pay \u00b7 $100";
+    $("oNote").textContent = after ? "Use the name and email from your order so we can match it." : "Next you pay on our ordering page and pick your hat and tee. Use the same name there so we can match your box.";
   }
   function setColor(c) { $("oChips").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.c === c)); }); }
   function openOrder(isAfter) {
@@ -750,13 +735,13 @@ if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
     e.preventDefault(); if (sending) return;
     var f = new FormData(form), d = {};
     f.forEach(function (v, k) { d[k] = String(v).trim(); });
-    if (!d.tee_size) return fail("Pick a tee size.", form.querySelector('[name="tee_size"]'));
     if (d.name.length < 2) return fail("Add your name, so we can find your box.", $("oName"));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return fail("That email doesn't look right.", $("oEmail"));
+    if (after && !d.dedication) return fail("Type your words for the wall.", $("oDed"));
     if (after && !d.toast_order) return fail("Add your order number. It's in the email from our ordering page.", $("oOrder"));
     d.source = after ? "after_pay" : "before_pay";
     var on = $("oChips").querySelector('[aria-pressed="true"]'); d.ded_color = on ? on.dataset.c : "";
-    sending = true; $("oErr").hidden = true; $("oGo").disabled = true; $("oGo").textContent = after ? "Saving\u2026" : "Saving your picks\u2026";
+    sending = true; $("oErr").hidden = true; $("oGo").disabled = true; $("oGo").textContent = "Saving\u2026";
     var ctl = "AbortController" in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
     fetch(PICKS_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
