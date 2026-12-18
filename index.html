@@ -306,6 +306,40 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 #why .note p{font-size:19px}
 .stage-inner img{opacity:.72}
 .stage-fade{height:64%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.42) 30%,rgba(0,0,0,.78) 72%,#000)}
+
+/* ---- order sheet: pick the hat, tee and dedication, then pay on Toast ---- */
+.osheet{background:rgba(20,18,20,.72);align-items:flex-start}
+.osheet .sheet-in{background:#fbf8f1;color:#1b181b;max-width:520px;margin:0 auto;padding:16px 18px 26px;gap:0;min-height:100dvh}
+@media(min-width:561px){.osheet{padding:32px 16px}.osheet .sheet-in{min-height:0;box-shadow:0 20px 60px rgba(0,0,0,.45)}}
+.osheet .sheet-top b{font:800 30px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.osheet .sheet-top button{color:#0a7389}
+.osheet .olede{margin:6px 0 0;font-size:16px;line-height:1.4;color:#5d585e}
+.osheet fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+.osheet legend,.osheet label.lab2{display:block;padding:0;margin:0 0 8px;font:700 15px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d585e}
+.osheet label.lab2{margin-top:20px}
+.osheet label.lab2 i{font-style:normal;font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a858b}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 8px;background:#fff;border:2px solid #ddd5c6;cursor:pointer;font:600 17px/1.1 Barlow,sans-serif;text-align:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:#1b181b;box-shadow:inset 0 0 0 1px #1b181b}
+.seg label:has(input:focus-visible){outline:3px solid #0a7389;outline-offset:2px}
+.seg .sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.seg.sizes label{font:700 20px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.04em}
+.osheet input[type=text],.osheet input[type=email]{width:100%;height:52px;padding:0 14px;background:#fff;color:#141214;border:2px solid #ddd5c6;border-radius:0;font:500 18px Barlow,sans-serif}
+.osheet input[type=text]:focus,.osheet input[type=email]:focus{outline:0;border-color:#1b181b}
+.osheet .dedrow{display:flex;gap:10px;align-items:center;margin-top:10px}
+.osheet .dedrow span{font-size:14px;color:#5d585e}
+.osheet .chips{margin:0;gap:10px;flex:none;flex-wrap:nowrap}
+.osheet .chips button{width:36px;height:36px;border-radius:50%;border:2px solid #bdbdbd}
+.osheet .chips button[aria-pressed="true"]{border-color:#141214;outline:2px solid #fff;outline-offset:-4px}
+.osheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.osheet .oerr{margin:16px 0 0;padding:10px 12px;background:#fde7ea;border-left:4px solid #c42f4e;font-size:15px;line-height:1.35;color:#7a1730}
+.osheet .oerr[hidden]{display:none}
+.osheet .btn{margin-top:22px;background:#ff4d6d;color:#000;width:100%}
+.osheet .btn[disabled]{opacity:.6;cursor:default}
+.osheet .onote{margin:12px 0 0;font-size:14px;line-height:1.4;color:#5d585e}
+.osheet .odone h3{margin:26px 0 0;font:800 34px/1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.osheet .odone p{margin:12px 0 0;font-size:17px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -349,7 +383,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <ul class="facts">
 <li><b>Order by Dec 23</b> to have it for Christmas.</li>
 <li><b>An easy gift to give.</b> Bought one at a time, the pies, hat and tee cost more than $100.</li>
-<li><b>Pick up at 1415 Pacific Ave</b> and choose your size and color there. Can't make it in? <a href="sms:+16507960903">Text us</a> and we'll ship it at cost.</li>
+<li><b>Pick your size and color when you order,</b> then pick up at 1415 Pacific Ave. Can't make it in? <a href="sms:+16507960903">Text us</a> and we'll ship it at cost.</li>
 </ul>
 </div>
 </div>
@@ -395,7 +429,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <g transform="translate(262,106)"><rect width="76" height="76" fill="#fff"/><path d="M6 6h20v20H6zM50 6h20v20H50zM6 50h20v20H6zM11 11v10h10V11zM55 11v10h10V11zM11 55v10h10V55zM32 6h6v6h-6zM38 14h6v8h-6zM32 26h8v6h-8zM6 32h8v6H6zM18 34h10v6H18zM44 32h8v8h-8zM58 32h12v6H58zM32 44h8v8h-8zM46 46h8v6h-8zM60 44h10v10H60zM34 58h10v12H34zM50 58h6v12h-6zM62 60h8v10h-8z" fill="#000" fill-rule="evenodd"/></g>
 </svg></div>
 <b>One dedication on the wall</b>
-<p>Scan your supporter card, type your words and pick a color. We read it, then it runs on the wall through the holidays. <a href="#top" id="tryTop">Try it up top.</a></p>
+<p>Type your words and pick a color when you order, or scan the supporter card in your box. We read it, then it runs on the wall through the holidays. <a href="#top" id="tryTop">Try it up top.</a></p>
 </div>
 </div>
 <div class="cta" style="align-items:center;margin-top:28px"><a href="https://order.pleasure.pizza" data-buy class="btn">Get the box · $100</a><span class="small">Buy online, pick up at 1415 Pacific Ave.</span></div>
@@ -484,6 +518,55 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 </div>
 </div>
 
+<div class="sheet osheet" id="osheet" role="dialog" aria-modal="true" aria-labelledby="osheetT" hidden>
+<div class="sheet-in">
+<div class="sheet-top"><b id="osheetT">Your box</b><button type="button" id="osheetDone">Close</button></div>
+<form id="oform" novalidate>
+<p class="olede" id="olede">Pick your hat and tee, then pay. Your box will be packed and waiting at 1415 Pacific Ave.</p>
+<fieldset><legend>Hat</legend><div class="seg">
+<label><input type="radio" name="hat_color" value="Black" checked><span class="sw" style="background:#141214"></span>Black</label>
+<label><input type="radio" name="hat_color" value="Powder blue"><span class="sw" style="background:#a9cdea"></span>Powder blue</label>
+</div></fieldset>
+<fieldset><legend>Tee</legend><div class="seg">
+<label><input type="radio" name="tee_color" value="Black" checked><span class="sw" style="background:#141214"></span>Black</label>
+<label><input type="radio" name="tee_color" value="Ice blue"><span class="sw" style="background:#cfe6f3"></span>Ice blue</label>
+</div></fieldset>
+<fieldset><legend>Tee size</legend><div class="seg sizes">
+<label><input type="radio" name="tee_size" value="S">S</label>
+<label><input type="radio" name="tee_size" value="M">M</label>
+<label><input type="radio" name="tee_size" value="L">L</label>
+<label><input type="radio" name="tee_size" value="XL">XL</label>
+<label><input type="radio" name="tee_size" value="2XL">2XL</label>
+</div></fieldset>
+<label class="lab2" for="oDed">Your words on the wall <i>(optional, 32 characters)</i></label>
+<input id="oDed" name="dedication" type="text" maxlength="32" placeholder="Happy birthday, Dave" autocomplete="off" enterkeyhint="next">
+<div class="dedrow"><div class="chips" role="group" aria-label="Dedication color" id="oChips">
+<button type="button" style="--c:#ff3fc4" data-c="#ff3fc4" aria-pressed="true" aria-label="Pink"></button>
+<button type="button" style="--c:#ffc247" data-c="#ffc247" aria-pressed="false" aria-label="Gold"></button>
+<button type="button" style="--c:#3dd6c4" data-c="#3dd6c4" aria-pressed="false" aria-label="Teal"></button>
+<button type="button" style="--c:#f5f5f5" data-c="#f5f5f5" aria-pressed="false" aria-label="White"></button>
+</div><span>We read it first, then it runs through the holidays.</span></div>
+<label class="lab2" for="oName">Your name</label>
+<input id="oName" name="name" type="text" maxlength="60" autocomplete="name" enterkeyhint="next" required>
+<label class="lab2" for="oEmail">Email</label>
+<input id="oEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" enterkeyhint="done" required>
+<div id="oOrderWrap" hidden>
+<label class="lab2" for="oOrder">Order number <i>(in the email from our ordering page)</i></label>
+<input id="oOrder" name="toast_order" type="text" maxlength="40" autocomplete="off" inputmode="numeric">
+</div>
+<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="oerr" id="oErr" role="alert" hidden></p>
+<button type="submit" class="btn" id="oGo">Continue to pay · $100</button>
+<p class="onote" id="oNote">Next you pay on our ordering page. Use the same name there so we can match your box.</p>
+</form>
+<div class="odone" id="oDoneMsg" hidden>
+<h3>Got it. Thank you.</h3>
+<p>Your picks are saved. We'll pack your box and have it waiting at 1415 Pacific Ave.</p>
+<button type="button" class="btn" id="oDoneBtn">Done</button>
+</div>
+</div>
+</div>
+
 <script>
 /* ONLINE STORE LINKS: paste each Toast link here when it's live, then redeploy.
    Anything left blank keeps the link already in the page. */
@@ -492,6 +575,8 @@ var LINKS = {
   giftCards: ""    // e-gift cards (already points to the Toast eGift shop)
 };
 var FALLBACK = "https://order.pleasure.pizza";
+/* Where the order form saves each buyer's picks (the wall app keeps the list for the crew). */
+var PICKS_API = "https://wall.buildernight.co/api/box/picks";
 
 function $(id) { return document.getElementById(id); }
 document.querySelectorAll("[data-buy]").forEach(function (a) { a.href = LINKS.largeBox || FALLBACK; });
@@ -568,10 +653,10 @@ document.querySelectorAll(".chips button").forEach(function (b) {
 
 /* Phones: tapping the hat or the tee blows it up and shows both colors */
 var PRODS = {
-  hat: { t: "The hat", n: "One hat comes in the box. Pick your color at pickup.", c: [
+  hat: { t: "The hat", n: "One hat comes in the box. Pick your color when you order.", c: [
     { name: "Black", bg: "#eaeaea", im: [["/img/c2-hat-black.webp", ""]] },
     { name: "Powder blue", bg: "#efefee", im: [["/img/c2-hat-blue.webp", ""]] }] },
-  tee: { t: "The tee", n: "Small logo on the front, big one on the back. One tee comes in the box. Pick your size and color at pickup.", c: [
+  tee: { t: "The tee", n: "Small logo on the front, big one on the back. One tee comes in the box. Pick your size and color when you order.", c: [
     { name: "Black", bg: "#e5e5e4", im: [["/img/sq-tee-black-front.webp", "Front"], ["/img/sq-tee-black-back.webp", "Back"]] },
     { name: "Ice blue", bg: "#e7e7e6", im: [["/img/sq-tee-blue-front.webp", "Front"], ["/img/sq-tee-blue-back.webp", "Back"]] }] }
 };
@@ -629,6 +714,66 @@ if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
   $("buybar").classList.toggle("on", on); $("buybar").setAttribute("aria-hidden", String(!on)); $("buybar").querySelector("a").tabIndex = on ? 0 : -1;
 }).observe($("heroBuy"));
 
+
+/* Order sheet: every "Get the box" button opens it. Picks are saved, then the buyer pays on Toast.
+   Opening the page with ?picks shows the same form for someone who already paid. */
+(function () {
+  var sheetEl = $("osheet"), form = $("oform"), after = false, sending = false;
+  var toast = function () { return LINKS.largeBox || FALLBACK; };
+  function setMode(isAfter) {
+    after = isAfter;
+    $("oOrderWrap").hidden = !after;
+    $("osheetT").textContent = after ? "Finish your box" : "Your box";
+    $("olede").textContent = after ? "Already paid? Tell us your hat, tee and words for the wall, and we'll pack your box." : "Pick your hat and tee, then pay. Your box will be packed and waiting at 1415 Pacific Ave.";
+    $("oGo").textContent = after ? "Save my picks" : "Continue to pay \u00b7 $100";
+    $("oNote").textContent = after ? "Use the name and email from your order so we can match it." : "Next you pay on our ordering page. Use the same name there so we can match your box.";
+  }
+  function setColor(c) { $("oChips").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.c === c)); }); }
+  function openOrder(isAfter) {
+    closeP(); closeSheet(); setMode(!!isAfter);
+    if (typed && !$("oDed").value) $("oDed").value = typed;
+    setColor(dedColor);
+    form.hidden = false; $("oDoneMsg").hidden = true; $("oErr").hidden = true;
+    sheetEl.hidden = false; sheetEl.scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+  function closeOrder() { sheetEl.hidden = true; document.body.style.overflow = ""; }
+  function fail(t, el) { $("oErr").textContent = t; $("oErr").hidden = false; if (el) el.focus(); $("oErr").scrollIntoView({ block: "nearest" }); }
+  $("oChips").querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { setColor(b.dataset.c); }); });
+  form.addEventListener("input", function () { $("oErr").hidden = true; });
+  document.querySelectorAll("[data-buy]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openOrder(false); }); });
+  $("osheetDone").addEventListener("click", closeOrder); $("oDoneBtn").addEventListener("click", closeOrder);
+  sheetEl.addEventListener("click", function (e) { if (e.target === sheetEl) closeOrder(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheetEl.hidden) closeOrder(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); if (sending) return;
+    var f = new FormData(form), d = {};
+    f.forEach(function (v, k) { d[k] = String(v).trim(); });
+    if (!d.tee_size) return fail("Pick a tee size.", form.querySelector('[name="tee_size"]'));
+    if (d.name.length < 2) return fail("Add your name, so we can find your box.", $("oName"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return fail("That email doesn't look right.", $("oEmail"));
+    if (after && !d.toast_order) return fail("Add your order number. It's in the email from our ordering page.", $("oOrder"));
+    d.source = after ? "after_pay" : "before_pay";
+    var on = $("oChips").querySelector('[aria-pressed="true"]'); d.ded_color = on ? on.dataset.c : "";
+    sending = true; $("oErr").hidden = true; $("oGo").disabled = true; $("oGo").textContent = after ? "Saving\u2026" : "Saving your picks\u2026";
+    var ctl = "AbortController" in window ? new AbortController() : null, timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch(PICKS_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .catch(function () { return { ok: false, status: 0, j: {} }; })
+      .then(function (res) {
+        clearTimeout(timer); sending = false; $("oGo").disabled = false; setMode(after);
+        if (res.ok) {
+          if (after) { form.hidden = true; $("oDoneMsg").hidden = false; return; }
+          location.href = toast(); return;
+        }
+        /* Something they can fix: say so. */
+        if (res.status === 400 && res.j.error) return fail(res.j.error);
+        /* Our side is down. Someone paying shouldn't be stopped by it: they pay, and pick at the counter. */
+        if (!after) { try { sessionStorage.setItem("boxPicksUnsaved", JSON.stringify(d)); } catch (err) {} location.href = toast(); return; }
+        fail("We couldn't save that just now. Try again in a minute, or tell us at the counter.");
+      });
+  });
+  if (/[?&]picks\b/.test(location.search)) openOrder(true);
+})();
 </script>
 </body>
 </html>
